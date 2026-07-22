@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="school.ColorPickerField">
+        <div class="d-flex align-items-center gap-2">
+
+            <!-- Color preview box -->
+            <div t-att-style="'width:30px; height:30px;'
+                + ' border:1px solid #ccc;'
+                + ' border-radius:4px;'
+                + ' background-color:' + (value || '#ffffff')"/>
+
+            <!-- Color input (edit mode) -->
+            <t t-if="!props.readonly">
+                <input type="color"
+                       t-att-value="value"
+                       t-on-input="onColorChange"/>
+            </t>
+
+            <!-- Show hex value -->
+            <span t-esc="value"/>
+
+        </div>
+    </t>
+
+</templates>

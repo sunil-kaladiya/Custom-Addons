@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="school.IntegerProgressField">
+        <div class="d-flex align-items-center gap-2">
+
+            <!-- Show input in edit mode -->
+            <t t-if="!props.readonly">
+                <input type="number"
+                       class="o_input"
+                       t-att-value="formattedValue"
+                       t-on-change="onInputChange"
+                       style="width: 80px;"/>
+            </t>
+
+            <!-- Always show the progress bar -->
+            <div class="progress flex-grow-1"
+                 style="height: 24px;">
+                <div class="progress-bar"
+                     t-att-class="progressBarClass"
+                     t-att-style="progressBarStyle"
+                     role="progressbar">
+                    <t t-esc="formattedValue"/> %
+                </div>
+            </div>
+
+        </div>
+    </t>
+
+</templates>

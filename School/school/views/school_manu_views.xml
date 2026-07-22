@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+     <menuitem id="school_menu_root"
+        name="School"
+        web_icon=""
+        active=""
+        sequence="30">
+
+          <menuitem id="teachers_model_manu"
+                     name="Teachers"
+                     action="action_teachers_model_act_window"/>
+
+          <menuitem id="students_model_manu"
+                     name="Students"
+                     action="action_students_model_act_window"/>
+
+          <menuitem id="subjects_model_manu"
+                     name="Subject"
+                     action="action_subjects_model_act_window"/>
+
+          <menuitem id="result_model_manu"
+                     name="Result"
+                     action="action_result_model_act_window"/>
+
+          <menuitem id="class_model_manu"
+                     name="Class"
+                     action="action_class_model_act_window"/>
+
+          <menuitem id="user_model_manu"
+                    name="User"
+                    action="action_user_model_act_window"/>
+
+
+     </menuitem>
+
+
+</odoo>

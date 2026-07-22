@@ -1,0 +1,95 @@
+/* -------------------------------
+   DASHBOARD BACKGROUND
+-------------------------------- */
+.o_dashboard {
+    background: #f4f7fb;
+    min-height: 100vh;
+}
+
+/* -------------------------------
+   HEADER BANNER
+-------------------------------- */
+.dashboard-header {
+    background: linear-gradient(90deg, #6c7cff, #7b4ca0);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    box-shadow: 0 12px 25px rgba(0,0,0,.15);
+}
+
+.dashboard-header h1 {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.dashboard-header p {
+    font-size: 15px;
+    opacity: .9;
+}
+
+/* -------------------------------
+   FILTER BAR
+-------------------------------- */
+.filter-bar {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 24px;
+    margin-top: 25px;
+    box-shadow: 0 10px 22px rgba(0,0,0,.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filter-buttons button {
+    border-radius: 30px;
+    padding: 8px 18px;
+    border: 1px solid #d0d7ff;
+    background: white;
+    margin-right: 10px;
+}
+
+.filter-buttons button.active {
+    background: linear-gradient(90deg,#6c7cff,#7b4ca0);
+    color: white;
+    border: none;
+}
+
+/* -------------------------------
+   STUDENT / TEACHER CARDS
+-------------------------------- */
+.student-card,
+.teacher-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 10px 20px rgba(0,0,0,.07);
+}
+
+.student-card strong {
+    font-size: 16px;
+}
+
+/* -------------------------------
+   GRID SPACING
+-------------------------------- */
+.dashboard-grid .col-lg-3,
+.dashboard-grid .col-lg-4 {
+    margin-bottom: 20px;
+}
+
+/* -------------------------------
+   EXPORT BUTTON
+-------------------------------- */
+.export-btn {
+    border-radius: 30px;
+    padding: 8px 20px;
+    border: 2px solid #6c7cff;
+    background: white;
+    color: #6c7cff;
+}
+
+.export-btn:hover {
+    background: #6c7cff;
+    color: white;
+}

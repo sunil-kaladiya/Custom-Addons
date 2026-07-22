@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="school.UserApiField" owl="1">
+        <div class="o_user_widget">
+            <select t-on-change="onUserChange">
+                <option value="">Select User</option>
+                <t t-foreach="state.users" t-as="user" t-key="user.id">
+                    <option t-att-value="user.id">
+                        <t t-esc="user.name"/>
+                    </option>
+                </t>
+            </select>
+
+
+            <t t-if="state.userDetail">
+                <div class="user-details mt-1">
+                    <p><strong>Name:</strong> <t t-esc="state.userDetail.name"/></p>
+                    <p><strong>Email:</strong> <t t-esc="state.userDetail.email"/></p>
+                    <p><strong>Address:</strong> <t t-esc="state.userDetail.address"/></p>
+                </div>
+            </t>
+
+        </div>
+    </t>
+</templates>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--    <t t-name="school.UserApiField" owl="1">-->
+<!--       <div>-->
+<!--            <select t-on-change="onChange">-->
+<!--                <option value="">Select User</option>-->
+<!--                <t t-foreach="state.users" t-as="user" t-key="user.id">-->
+<!--                    <option t-att-value="user.id">-->
+<!--                        <t t-esc="user.name"/>-->
+<!--                    </option>-->
+<!--                </t>-->
+<!--            </select>-->
+
+
+<!--            <div t-if="state.selectedUser" style="margin-top:10px;">-->
+<!--                <p><strong>Name:</strong> <t t-esc="state.selectedUser.name"/></p>-->
+<!--                <p><strong>Email:</strong> <t t-esc="state.selectedUser.email"/></p>-->
+<!--                <p><strong>Username:</strong> <t t-esc="state.selectedUser.username"/></p>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </t>-->
+<!--</templates>-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--&lt;!&ndash;<t t-name="school.UserWidget" owl="1">&ndash;&gt;-->
+<!--&lt;!&ndash;        <div class="user-widget d-flex">&ndash;&gt;-->
+<!--&lt;!&ndash;            <div class="user-list" style="width: 40%; border-right: 1px solid #ccc; padding: 10px;">&ndash;&gt;-->
+<!--&lt;!&ndash;                <h3>Users</h3>&ndash;&gt;-->
+<!--&lt;!&ndash;                <ul>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <t t-foreach="state.users" t-as="user" t-key="user.id">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <li style="cursor:pointer; margin-bottom:5px;"&ndash;&gt;-->
+<!--&lt;!&ndash;                            t-on-click="() => this.selectUser(user)">&ndash;&gt;-->
+<!--&lt;!&ndash;                            <span t-esc="user.name"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </li>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </t>&ndash;&gt;-->
+<!--&lt;!&ndash;                </ul>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;            <div class="user-detail" style="width: 60%; padding: 10px;">&ndash;&gt;-->
+<!--&lt;!&ndash;                <t t-if="state.userDetail">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <h3>User Detail</h3>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <p><strong>Name:</strong> <span t-esc="state.userDetail.name"/></p>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <p><strong>Email:</strong> <span t-esc="state.userDetail.email"/></p>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <p><strong>Phone:</strong> <span t-esc="state.userDetail.phone"/></p>&ndash;&gt;-->
+<!--&lt;!&ndash;                </t>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;    </t>&ndash;&gt;-->
+
+
+
+
+
+
+
+<!--&lt;!&ndash;    <t t-name="school.UserApiField" owl="1">&ndash;&gt;-->
+<!--&lt;!&ndash;        <div>&ndash;&gt;-->
+<!--&lt;!&ndash;           <select t-on-change="onUserChange" t-att-value="state.selectedUserId">&ndash;&gt;-->
+<!--&lt;!&ndash;               <option value="">Select User</option>&ndash;&gt;-->
+<!--&lt;!&ndash;               <t t-foreach="state.users || []" t-as="user" t-key="user.id">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <option t-att-value="user.id">&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;                        <t t-esc="user.name || 'No Name'"/>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;                    </option>&ndash;&gt;-->
+<!--&lt;!&ndash;                </t>&ndash;&gt;-->
+<!--&lt;!&ndash;          </select>&ndash;&gt;-->
+<!--&lt;!&ndash;             <div t-if="state.userDetail">&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;                <p><b>Name:</b> <t t-esc="state.userDetail.name"/></p>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;                <p><b>Email:</b> <t t-esc="state.userDetail.email"/></p>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;                <p><b>Company:</b> <t t-esc="state.userDetail.company"/></p>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;    </t>&ndash;&gt;-->

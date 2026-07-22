@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+<!--    <record id="student_record_rule" model="ir.rule">-->
+<!--        <field name="name">Student Record</field>-->
+<!--        <field name="model_id" ref="model_students_model"/>-->
+<!--        <field name="groups" eval="[(4, ref('group_school_student'))]"/>-->
+<!--        <field name="domain_force">[('id', '=', user.id)]</field>-->
+<!--    </record>-->
+
+<!--    <record id="teacher_student_rule" model="ir.rule">-->
+<!--        <field name="name">Teacher Students</field>-->
+<!--        <field name="model_id" ref="model_students_model"/>-->
+<!--        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>-->
+<!--        <field name="domain_force">[('teacher_id.user_id', '=', user.id)]</field>-->
+<!--    </record>-->
+</odoo>

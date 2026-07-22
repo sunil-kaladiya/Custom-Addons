@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+<!--   <record id="website.default_website" model="website">-->
+<!--           <field name="name">Hospital Management</field>-->
+<!--   </record>-->
+
+<!--   <record id="students_page" model="website.page">-->
+<!--        <field name="url">/students</field>-->
+<!--        <field name="is_published">True</field>-->
+<!--        <field name="view_id" ref="hospital.hospital_custom" />-->
+<!--        <field name="track">True</field>-->
+<!--        <field name="website_meta_description">This is the services of the website</field>-->
+<!--    </record>-->
+
+<!--    <record id="home_manu" model="website.menu">-->
+<!--        <field name="name">Home</field>-->
+<!--        <field name="url">/hospital</field>-->
+<!--        <field name="page_id" ref="hospital.home_page" />-->
+<!--        <field name="parent_id" ref="website.main_menu" />-->
+<!--    </record>-->
+
+</odoo>

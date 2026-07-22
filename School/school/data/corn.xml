@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<odoo>
+    <data>
+        <record id="result_model_corn" model="ir.cron">
+            <field name="name">Result model</field>
+            <field name="model_id" ref="school.model_result_model"/>
+            <field name="type">ir.action.server</field>
+            <field name="state">code</field>
+            <field name="code">model.result_model_cron</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+        </record>
+    </data>
+</odoo>

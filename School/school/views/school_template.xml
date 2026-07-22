@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <template id="students_custom" name="students_custom" website_id="website.default_website">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <h2 class="text-center mb-4">Our Students</h2>
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Name</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <t t-foreach="students" t-as="stu" >
+                                <tr t-att-class="'even-row' if stu_index % 2 == 0 else 'odd-row'">
+                                    <td><t t-esc="stu_index + 1"/> </td>
+                                    <td><t t-esc="stu.name"/></td>
+                                    <td><a t-attf-href="/student/{{ stu.id }}">View Details</a></td>
+                                </tr>
+                            </t>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </t>
+     </template>
+
+
+    <template id="students_details" name="students_details" website_id="website.default_website">
+            <t t-call="website.layout">
+                <div id="wrap">
+
+                    <h2 class="text-center mb-4">Our Students Details</h2>
+
+                     <t t-foreach="students" t-as="stu">
+                        <div class="col-md-6 mb-6">
+                            <div class="p-4 border rounded shadow-sm text-center">
+                                <h2>Roll no : <t t-esc="stu.roll" /></h2>
+                                <span>Name :<t t-esc="stu.name" /></span><br/>
+                                <span>Gender : <t t-esc="stu.gender" /></span><br/>
+                                <span>Enrollment No :<t t-esc="stu.eno_no" /></span><br/>
+                                <a href="/student"  class="btn btn-primary btn-sm mt-3">
+                                   Back to Student List
+                                </a>
+
+                            </div>
+                        </div>
+                     </t>
+                </div>
+            </t>
+     </template>
+</odoo>

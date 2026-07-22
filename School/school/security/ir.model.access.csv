@@ -1,0 +1,23 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_teacher_teacher,teacher own access,model_teachers_model,group_school_teacher,1,0,0,0
+access_principal_teacher,principal teacher access,model_teachers_model,group_school_principal,1,1,1,1
+
+access_student_student,student access,model_students_model,group_school_student,1,0,0,0
+access_teacher_student,teacher student access,model_students_model,group_school_teacher,1,1,1,0
+access_principal_student,principal student access,model_students_model,group_school_principal,1,1,1,1
+
+access_subjects_teacher,subjects.teacher,model_subjects_model,school.group_school_teacher,1,1,1,0
+access_subjects_principal,subjects.principal,model_subjects_model,school.group_school_principal,1,1,1,1
+
+access_marksheet_model_user,access_marksheet_model_user,model_marksheet_model,base.group_user,1,1,1,1
+
+access_result_student,result.student,model_result_model,school.group_school_student,1,0,0,0
+access_result_teacher,result.teacher,model_result_model,school.group_school_teacher,1,1,1,0
+access_result_principal,result.principal,model_result_model,school.group_school_principal,1,1,1,1
+
+access_class_principal,class.principal,model_class_model,school.group_school_principal,1,1,1,1
+
+access_user,access_user,model_user_model,base.group_user,1,1,1,1
+
+

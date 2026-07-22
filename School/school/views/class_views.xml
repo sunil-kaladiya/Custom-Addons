@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+    <record id="view_class_model_form" model="ir.ui.view">
+        <field name="name">class.form</field>
+        <field name="model">class.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="std"/>
+                    </group>
+                    <notebook>
+                        <page name="class" string="Students" >
+                               <list>
+                                   <field name="student_ids"/>
+                               </list>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_class_model_list" model="ir.ui.view">
+        <field name="name">class.list</field>
+        <field name="model">class.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="std"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_class_model_search" model="ir.ui.view">
+        <field name="name">class.search</field>
+        <field name="model">class.model</field>
+        <field name="arch" type="xml">
+            <search>
+                      <field name="std"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_class_model_act_window" model="ir.actions.act_window">
+        <field name="name">Class</field>
+        <field name="res_model">class.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+</odoo>

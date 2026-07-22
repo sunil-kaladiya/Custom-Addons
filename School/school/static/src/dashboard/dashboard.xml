@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <t t-name="school.StudentDashboard" owl="1">
+
+        <div class="o_dashboard p-4">
+
+            <div class="dashboard-header">
+                <h1>School Dashboard</h1>
+                <p>Student gender analytics</p>
+            </div>
+
+                <div class="filter-bar m-2">
+                    <div class="filter-buttons m-2">
+                    <button class="btn btn-outline-primary m-2"
+                            t-on-click="() => onClickGender(null)">
+                        All
+                    </button>
+                       <button class="btn btn-outline-success m-2"
+                            t-on-click="() => onClickGender('male')">
+                        Male
+                    </button>
+                    <button class="btn btn-outline-danger m-2"
+                            t-on-click="() => onClickGender('female')">
+                        Female
+                    </button>
+                    <button class="export-btn btn btn-outline-dark m-2 btn-expand">Export</button>
+                    </div>
+                </div>
+
+
+            <div class="row dashboard-grid mt-4">
+
+              
+                <div class="col-lg-3">
+                    <div class="card shadow-sm text-center"
+                         t-on-click="() => openStudents('male')"
+                         style="cursor:pointer;">
+                        <div class="card-body">
+                            <h6>Male Students</h6>
+                            <h3 t-esc="state.male"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3">
+                    <div class="card shadow-sm text-center"
+                         t-on-click="() => openStudents('female')"
+                         style="cursor:pointer;">
+                        <div class="card-body">
+                            <h6>Female Students</h6>
+                            <h3 t-esc="state.female"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="mb-3 m-4">Students</h2>
+
+            <div class="row">
+                <t t-foreach="state.students" t-as="stu" t-key="stu.id">
+
+                    <div class="col-3 mb-3">
+                        <div class="card shadow-sm h-100"
+                             t-on-click="() => openStudentForm(stu.id)"
+                             style="cursor:pointer;">
+                            <div class="card-body">
+                                <h3 t-esc="stu.name"/>
+                                <p>Roll: <t t-esc="stu.roll"/></p>
+                                <p>Year: <t t-esc="stu.year"/></p>
+                                <p>Gender: <t t-esc="stu.gender"/></p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </t>
+            </div>
+
+        </div>
+
+    </t>
+
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--<?xml version="1.0" encoding="UTF-8"?>-->
+<!--<odoo>-->
+<!--    <t t-name="school.StudentDashboard" owl="1">-->
+<!--        <div class="o_dashboard p-4">-->
+
+<!--            <h2>School Students</h2>-->
+
+<!--            <div class="row mt-3">-->
+<!--                <ul>-->
+<!--                    <t t-foreach="state.students" t-as="stu" t-key="stu.id">-->
+<!--                         <div class="col-3">-->
+<!--                            <div class="card shadow-sm h-100">-->
+
+<!--                                <div class="card-body">-->
+
+<!--                                    <h5 class="card-title">-->
+<!--                                        <t t-esc="stu.name"/>-->
+<!--                                    </h5>-->
+
+<!--                                    <p class="mb-1">-->
+<!--                                        Roll: <t t-esc="stu.roll"/>-->
+<!--                                    </p>-->
+
+<!--                                    <p class="mb-1">-->
+<!--                                        Year: <t t-esc="stu.year"/>-->
+<!--                                    </p>-->
+
+<!--                                </div>-->
+<!--&lt;!&ndash;                                <div class="mb-3 text-muted">&ndash;&gt;-->
+<!--&lt;!&ndash;                                       <t t-esc="state.now"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                                </div>&ndash;&gt;-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </t>-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </t>-->
+<!--</odoo>-->

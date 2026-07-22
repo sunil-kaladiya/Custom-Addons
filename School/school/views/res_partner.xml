@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <record id="base_view_partner_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.property.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="priority">2</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/group/group[2]/field[@name='phone']" position="after">
+<!--                <field name="first_name"/>-->
+            </xpath>
+<!--            <xpath expr="//field[@name='phone']" position="after">-->
+<!--                <lable>before00</lable>-->
+<!--                <field name="phone" widget="phone"/>-->
+<!--            </xpath>-->
+
+        </field>
+     </record>
+</odoo>
+
+<!-- xpath :  positions: before, after, inside, replace-->

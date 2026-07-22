@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+    <record id="view_subjects_model_form" model="ir.ui.view">
+        <field name="name">subjects.form</field>
+        <field name="model">subjects.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sub_code"/>
+                         <field name="marks"/>
+                    </group>
+                    <notebook>
+                        <page name="Subject" string="Subject">
+                            <field name="marks_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_subjects_model_list" model="ir.ui.view">
+        <field name="name">subjects.list</field>
+        <field name="model">subjects.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="sub_code"/>
+                 <field name="marks"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_subjects_model_search" model="ir.ui.view">
+        <field name="name">subjects.search</field>
+        <field name="model">subjects.model</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="sub_code"/>
+                 <field name="marks"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_subjects_model_act_window" model="ir.actions.act_window">
+        <field name="name">Subjects</field>
+        <field name="res_model">subjects.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+    <record id="view_result_model_form" model="ir.ui.view">
+        <field name="name">result.form</field>
+        <field name="model">result.model</field>
+        <field name="arch" type="xml">
+            <form>
+
+                 <header>
+                     <field name="status" widget="statusbar"/>
+<!--                      <button name="check_result_" string="Check Result" type="object" class="btn-secondary"/>-->
+<!--                      <button name="check_result_pass" string="Pass" type="object" class="btn-secondary"-->
+<!--                              invisible="status != 'fail','0'"/>-->
+<!--                      <button name="check_result_fail" string="Fail" type="object" class="btn-secondary"-->
+<!--                              invisible="status != 'pass','0'"/>-->
+                    </header>
+                <sheet>
+                    <widget name="web_ribbon"
+                        title="PASS"
+                        bg_color="bg-success"
+                        invisible="status != 'pass'"/>
+                    <widget name="web_ribbon"
+                        title="FAIL"
+                        bg_color="bg-danger"
+                        invisible="status != 'fail'"/>
+                    <group>
+                        <group>
+                        <field name="student_id"/>
+                        <field name="teacher_id"/>
+                        </group>
+                        <group>
+                            <field name="class_id"/>
+                            <field name="result"/>
+                        </group>
+                    </group>
+                     <notebook>
+                          <page name="Marksheet" string="Marksheet" >
+                               <list>
+                                   <field name="marksheet_id"/>
+                               </list>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_result_model_list" model="ir.ui.view">
+        <field name="name">result.list</field>
+        <field name="model">result.model</field>
+        <field name="arch" type="xml">
+            <list>
+                     <field name="student_id"/>
+                     <field name="teacher_id"/>
+                     <field name="class_id"/>
+                     <field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_result_model_act_window" model="ir.actions.act_window">
+        <field name="name">Result</field>
+        <field name="res_model">result.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
