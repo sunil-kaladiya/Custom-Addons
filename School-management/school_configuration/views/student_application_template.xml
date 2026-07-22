@@ -1,0 +1,325 @@
+
+
+
+<odoo>
+
+    <template id="student_status_search_page" name="Student Status Search" website_id="website.default_website">
+
+        <t t-call="website.layout">
+
+            <div class="container mt-5">
+
+                <div class="card shadow">
+
+                    <div class="card-header bg-primary text-white">
+                        <h3>Application Status</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form action="/student/status/result" method="get">
+
+                            <div class="row">
+                                <div class="col-md-9">
+                                     <input type="text"
+                                               name="reg_code"
+                                               class="form-control"
+                                               placeholder="Enter Registration Code"
+                                               t-att-value="reg_code or ''"
+                                               required="required"/>
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        Search
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </t>
+
+    </template>
+
+    <template id="student_status_result_page" name="Student Status Result">
+
+        <t t-call="website.layout">
+
+            <t t-if="student">
+
+                <div class="container mt-5 mb-5">
+
+                    <div class="card shadow">
+
+                        <div class="card-header bg-primary text-center text-white">
+
+                            <h3>Student Application Details</h3>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <table class="table table-bordered">
+
+                                <tr>
+                                    <th>Name</th>
+                                    <td><t t-esc="student.name"/></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Registration No</th>
+                                    <td><t t-esc="student.reg_code"/></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Course</th>
+                                    <td><t t-esc="student.course_id.name"/></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Application Date</th>
+                                    <td><t t-esc="student.create_date"/></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Status</th>
+                                    <td>
+                                        <span t-if="student.status == 'approved'" class="badge bg-success">Approved</span>
+                                        <span t-if="student.status == 'waiting'" class="badge bg-warning">Waiting List</span>
+                                        <span t-if="student.status == 'rejected'" class="badge bg-danger">Rejected</span>
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                            <h4 class="mt-4">Merit Details</h4>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Round</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr t-foreach="student.merit_list_ids" t-as="m">
+                                        <td><t t-esc="m.merit_type"/></td>
+                                        <td><t t-esc="m.merit_date"/></td>
+                                        <td><t t-esc="m.status"/></td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </t>
+
+            <t t-else="">
+                <div class="container mt-5 mb-5">
+                    <div class="alert alert-danger text-center">
+                        <h3>
+                            Student Not Found
+                        </h3>
+                        <p>
+                            Please check your Registration Number.
+                        </p>
+                        <a href="/student/status"
+                           class="btn btn-primary mt-3">
+                            Back To Status Page
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--<odoo>-->
+
+<!--     <template id="student_search_template" name="Student Search">-->
+
+<!--        <t t-call="website.layout">-->
+
+<!--            <div class="container mt-5 mb-5">-->
+
+<!--                <div class="row justify-content-center">-->
+
+<!--                    <div class="col-lg-6">-->
+
+<!--                        <div class="card shadow">-->
+
+<!--                            <div class="card-header bg-primary text-white text-center">-->
+
+<!--                                <h3>Student Application Status-->
+
+<!--                                </h3>-->
+
+<!--                            </div>-->
+
+<!--                            <div class="card-body">-->
+
+<!--                                <form action="/student/application" method="get">-->
+
+<!--                                    <div class="mb-3">-->
+
+<!--                                        <label>Application Number</label>-->
+<!--                                        <input type="text"-->
+<!--                                               name="reg_code"-->
+<!--                                               class="form-control"-->
+<!--                                               placeholder="Enter Registration Code"-->
+<!--                                               t-att-value="reg_code or ''"-->
+<!--                                               required="required"/>-->
+
+<!--                                    </div>-->
+
+<!--                                    <div class="text-center">-->
+
+<!--                                        <button type="submit" class="btn btn-primary">Search</button>-->
+
+<!--                                    </div>-->
+
+<!--                                </form>-->
+
+<!--                            </div>-->
+
+<!--                        </div>-->
+
+<!--                    </div>-->
+
+<!--                </div>-->
+
+<!--                <t t-if="students">-->
+
+<!--                    <div class="row justify-content-center mt-5">-->
+
+<!--                        <div class="col-lg-10">-->
+
+<!--                            <div class="card shadow">-->
+
+<!--                                <div class="card-header bg-primary text-white">-->
+
+<!--                                    <h3>Student Details</h3>-->
+
+<!--                                </div>-->
+
+<!--                                <div class="card-body">-->
+
+<!--                                    <t t-foreach="students" t-as="student">-->
+
+<!--                                        <div class="row justify-content-center mt-5">-->
+
+<!--                                            <table class="table table-bordered">-->
+
+<!--                                                <tr>-->
+<!--                                                    <th> Registration No</th>-->
+<!--                                                    <td><span t-esc="student.reg_code"/></td>-->
+<!--                                                </tr>-->
+
+<!--                                                <tr>-->
+<!--                                                    <th> Student Name</th>-->
+<!--                                                    <td><span t-esc="student.name"/></td>-->
+<!--                                                </tr>-->
+
+<!--                                                <tr>-->
+<!--                                                    <th>Parent Name </th>-->
+<!--                                                    <td><span t-esc="student.p_name"/></td>-->
+<!--                                                </tr>-->
+
+<!--                                                <tr>-->
+<!--                                                    <th>Email</th>-->
+<!--                                                    <td><span t-esc="student.email"/></td>-->
+<!--                                                </tr>-->
+
+<!--                                                <tr>-->
+<!--                                                    <th>Class</th>-->
+<!--                                                    <td> <span t-esc="student.class_id.name"/></td>-->
+<!--                                                </tr>-->
+
+<!--                                                <tr>-->
+<!--                                                    <th>Address</th>-->
+<!--                                                    <td><span t-esc="student.address"/></td>-->
+<!--                                                </tr>-->
+
+<!--                                            </table>-->
+
+<!--                                        </div>-->
+
+<!--                                    </t>-->
+
+<!--                                </div>-->
+
+<!--                            </div>-->
+
+<!--                        </div>-->
+
+<!--                    </div>-->
+
+<!--                </t>-->
+
+<!--                <t t-if="reg_code and not students">-->
+
+<!--                    <div class="alert alert-danger mt-5 text-center">-->
+
+<!--                        No Student Found-->
+
+<!--                    </div>-->
+
+<!--                </t>-->
+
+<!--            </div>-->
+
+<!--        </t>-->
+
+<!--    </template>-->
+
+<!--</odoo>-->

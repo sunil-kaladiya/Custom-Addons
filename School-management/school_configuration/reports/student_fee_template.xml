@@ -1,0 +1,536 @@
+
+<odoo>
+    <template id="student_fee_receipt_template">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="rec">
+
+                <div style="
+                    width:100%;
+                    border:1px solid #000;
+                    font-family:Times New Roman;
+                    font-size:14px;
+                ">
+
+                    <table style="width:100%; border-collapse:collapse;">
+
+                        <tr>
+
+                            <td style="width:80%;  text-align:center; border-bottom:1px solid #000;">
+
+                                <h1 style="margin:0; font-size:34px; color:#0b3d91;">
+                                    ABC INTERNATIONAL SCHOOL
+                                </h1>
+
+                                <h3 style=" margin:5px; color:#444; ">
+                                    School With Hostel / Transport Facility
+                                </h3>
+                                <p style="margin:0;">
+                                    Near Ring Road,
+                                    Surat, Gujarat - 395006
+                                </p>
+                                <p style="margin:5px;">
+                                    Phone :
+                                    +91 9876543210
+                                    |
+                                    Email :
+                                    info@abcschool.com
+                                </p>
+                            </td>
+                        </tr>
+
+                    </table>
+
+
+                    <table style="
+                        width:100%;
+                        border-collapse:collapse;
+                    " border="1">
+
+                        <tr>
+
+                            <td style="
+                                text-align:center;
+                                font-size:24px;
+                                font-weight:bold;
+                                background:#d9d9d9;
+                            ">
+                                FEE RECEIPT
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+
+                    <table style="
+                        width:100%;
+                        border-collapse:collapse;
+                        margin-top:10px;
+                    ">
+
+                        <tr>
+
+                            <td style="padding:5px;">
+                                <strong>Receipt No</strong>
+                            </td>
+
+                            <td>
+                                :
+                                <span t-field="rec.id"/>
+                            </td>
+
+                            <td>
+                                <strong>Date</strong>
+                            </td>
+
+                            <td>
+                                :
+                                <span t-field="rec.p_date"/>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td style="padding:5px;">
+                                <strong>Adm No</strong>
+                            </td>
+
+                            <td>
+                                :
+                                <span t-field="rec.student_id.roll"/>
+                            </td>
+
+                            <td>
+                                <strong>Session</strong>
+                            </td>
+
+                            <td>
+                                :
+                                <span t-field="rec.aca_year"/>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td style="padding:5px;">
+                                <strong>Name</strong>
+                            </td>
+
+                            <td>
+                                :
+                                <span t-field="rec.student_id.name"/>
+                            </td>
+
+                            <td>
+                                <strong>Class</strong>
+                            </td>
+
+                            <td>
+                                :
+                                <span t-field="rec.class_id"/>
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                    <table style="
+                        width:100%;
+                        border-collapse:collapse;
+                        margin-top:10px;
+                    " border="1">
+
+                        <tr style="background:#d9d9d9;">
+
+                            <th style="padding:5px;">
+                                Sl.No
+                            </th>
+
+                            <th>
+                                Description
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                        </tr>
+
+                        <tr>
+
+                            <td style="text-align:center;">
+                                1
+                            </td>
+
+                            <td style="padding-left:10px;">
+                                School Fee
+                            </td>
+
+                            <td style="text-align:right;padding-right:10px;">
+                                <span t-esc="rec.fee_amount"/>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td style="text-align:center;">
+                                2
+                            </td>
+
+                            <td style="padding-left:10px;">
+                                Exam Fee
+                            </td>
+
+                            <td style="text-align:right;padding-right:10px;">
+                                <span t-esc="rec.exam_fee"/>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td style="text-align:center;">
+                                3
+                            </td>
+
+                            <td style="padding-left:10px;">
+                                Other Fee
+                            </td>
+
+                            <td style="text-align:right;padding-right:10px;">
+                                <span t-esc="rec.other_fee"/>
+                            </td>
+
+                        </tr>
+
+                        <tr t-if="rec.transport">
+
+                            <td style="text-align:center;">
+                                4
+                            </td>
+
+                            <td style="padding-left:10px;">
+                                Transport Fee
+                            </td>
+
+                            <td style="text-align:right;padding-right:10px;">
+                                <span t-esc="rec.transport_fee"/>
+                            </td>
+
+                        </tr>
+
+                        <tr t-if="rec.hostel">
+
+                            <td style="text-align:center;">
+                                4
+                            </td>
+
+                            <td style="padding-left:10px;">
+                                Hostel Fee
+                            </td>
+
+                            <td style="text-align:right;padding-right:10px;">
+                                <span t-esc="rec.hos_fee"/>
+                            </td>
+
+                        </tr>
+
+                        <tr style="font-weight:bold;">
+
+                            <td colspan="2"
+                                style="
+                                    text-align:right;
+                                    padding-right:10px;
+                                ">
+                                TOTAL
+                            </td>
+
+                            <td style="
+                                text-align:right;
+                                padding-right:10px;
+                            ">
+                                <span t-esc="rec.total_fee"/>
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                    <table style="
+                        width:100%;
+                        border-collapse:collapse;
+                        margin-top:20px;
+                    " border="1">
+
+                        <tr>
+
+                            <td colspan="4" style="
+                                text-align:center;
+                                font-size:20px;
+                                font-weight:bold;
+                                background:#d9d9d9;
+                            ">
+                                PAY MODE INFORMATION
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td style="padding:5px;">
+                                Pay Mode
+                            </td>
+
+                            <td>
+                                <span t-field="rec.payment_mode"/>
+                            </td>
+
+                            <td>
+                                Amount Paid
+                            </td>
+
+                            <td>
+                                <span t-esc="rec.amo_pay"/>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td style="padding:5px;">
+                                Due Amount
+                            </td>
+
+                            <td>
+                                <span t-esc="rec.due_amount"/>
+                            </td>
+
+                            <td>
+                                Academic Year
+                            </td>
+
+                            <td>
+                                <span t-field="rec.aca_year"/>
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                    <table style="
+                        width:100%;
+                        margin-top:30px;
+                    ">
+
+                        <tr>
+
+                            <td style="
+                                width:70%;
+                                padding-left:10px;
+                            ">
+
+                                <strong>
+                                    Total :
+                                </strong>
+
+                                <span t-esc="rec.total_fee"/>
+
+                            </td>
+
+                            <td style="
+                                text-align:right;
+                                padding-right:20px;
+                            ">
+
+                                <strong>
+                                    Signature
+                                </strong>
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+                <br/>
+                    <br/>
+
+                </div>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--<odoo>-->
+
+<!--    <template id="student_fee_receipt_template">-->
+
+<!--        <t t-call="web.html_container">-->
+
+<!--            <t t-foreach="docs" t-as="rec">-->
+
+<!--                <div style="-->
+<!--                    border:2px solid black;-->
+<!--                    padding:20px;-->
+<!--                    margin:20px;-->
+<!--                    font-family:Arial;">-->
+<!--                    <div style="text-align:center;">-->
+
+<!--                        <h1>ABC SCHOOL</h1>-->
+<!--                        <p>Surat, Gujarat</p>-->
+<!--                        <p>Contact : 9876543210</p>-->
+<!--                        <h2>STUDENT FEE RECEIPT</h2>-->
+
+<!--                    </div>-->
+
+<!--                    <hr/>-->
+<!--                    <table style="width:100%;">-->
+
+<!--                        <tr>-->
+<!--                            <td>-->
+<!--                                <strong>Student :</strong>-->
+<!--                                <span t-field="rec.student_id"/>-->
+<!--                            </td>-->
+
+<!--                            <td>-->
+<!--                                <strong>Class :</strong>-->
+<!--                                <span t-field="rec.class_id"/>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+
+<!--                        <tr>-->
+<!--                            <td>-->
+<!--                                <strong>Payment Date :</strong>-->
+<!--                                <span t-field="rec.p_date"/>-->
+<!--                            </td>-->
+
+<!--                            <td>-->
+<!--                                <strong>Payment Code :</strong>-->
+<!--                                <span t-field="rec.py_code"/>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+<!--                        <tr>-->
+<!--                            <td>-->
+<!--                                <strong>Academic Year :</strong>-->
+<!--                                <span t-field="rec.aca_year"/>-->
+<!--                            </td>-->
+
+<!--                            <td>-->
+<!--                                <strong>Payment Mode :</strong>-->
+<!--                                <span t-field="rec.payment_mode"/>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+<!--                    </table>-->
+<!--                    <br/>-->
+
+<!--                    <table style="width:100%;border-collapse:collapse;" border="0">-->
+
+<!--                        <tr>-->
+<!--                            <th>Fee Type</th>-->
+<!--                            <th>Amount</th>-->
+<!--                        </tr>-->
+
+<!--                        <tr>-->
+<!--                            <td>School Fee</td>-->
+<!--                            <td><span t-esc="rec.fee_amount"/></td>-->
+<!--                        </tr>-->
+
+<!--                        <tr>-->
+<!--                            <td>Exam Fee</td>-->
+<!--                            <td>-->
+<!--                                <span t-esc="rec.exam_fee"/>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+
+<!--                        <tr>-->
+<!--                            <td>Other Fee</td>-->
+<!--                            <td>-->
+<!--                                <span t-esc="rec.other_fee"/>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+
+<!--                        <tr t-if="rec.transport">-->
+<!--                            <td>Transport Fee</td>-->
+<!--                            <td>-->
+<!--                                <span t-esc="rec.transport_fee"/>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+
+<!--                        <tr t-if="rec.hostel">-->
+<!--                            <td>Hostel Fee</td>-->
+<!--                            <td>-->
+<!--                                <span t-esc="rec.hos_fee"/>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+
+<!--                        <tr>-->
+<!--                            <td><strong>Total Fee</strong></td>-->
+<!--                            <td>-->
+<!--                                <strong>-->
+<!--                                    <span t-esc="rec.total_fee"/>-->
+<!--                                </strong>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+
+
+<!--                    </table>-->
+
+<!--                    <div style="text-align:right;">-->
+<!--                        <p>Amount Paid:<span t-esc="rec.amo_pay"/></p>-->
+<!--                    </div>-->
+<!--                     <div style="text-align:right;">-->
+<!--                        <p>Due Amount:<span t-esc="rec.due_amount"/></p>-->
+<!--                    </div>-->
+
+
+<!--                    <br/><br/>-->
+<!--                    <div style="text-align:right;">-->
+
+<!--                        <p>Authorized Signature</p>-->
+
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </t>-->
+<!--        </t>-->
+<!--    </template>-->
+<!--</odoo>-->

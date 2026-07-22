@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+         <template id="students_custom" name="Students Custom">
+            <t t-call="website.layout">
+
+                <div class="container py-5">
+
+                        <div class="card shadow-lg border-0 mb-4"
+                             style="background: linear-gradient(135deg,#4f46e5,#06b6d4);">
+
+                            <div class="card-body">
+
+                                <div class="d-flex justify-content-between align-items-center">
+
+                                    <div>
+                                        <h1 class="fw-bold mb-1">
+                                            Student Management
+                                        </h1>
+
+                                        <p class="mb-0">
+                                            Manage and View Student Information
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <span class="badge bg-light text-dark fs-6 px-4 py-2">
+                                            Total Students :
+                                            <t t-esc="len(students)"/>
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="student_filter_section">
+                            <div class="card border-0 shadow-lg mb-4">
+
+                                <div class="card-body p-4">
+
+                                    <div class="row g-3">
+
+                                        <div class="col-md-5">
+
+                                            <label class="fw-semibold mb-2">
+                                                <i class="fa fa-graduation-cap text-primary me-2"/>
+                                                Select Class
+                                            </label>
+
+                                            <select id="class_filter"
+                                                    class="form-select shadow-sm">
+
+                                                <option value="">
+                                                    All Classes
+                                                </option>
+
+                                                <t t-foreach="classes" t-as="cls">
+
+                                                    <option t-att-value="cls.id">
+                                                        <t t-esc="cls.name"/>
+                                                    </option>
+
+                                                </t>
+
+                                            </select>
+
+                                        </div>
+
+                                        <div class="col-md-5">
+
+                                            <label class="fw-semibold mb-2">
+                                                <i class="fa fa-book text-success me-2"/>
+                                                Select Course
+                                            </label>
+
+                                            <select id="course_filter"
+                                                    class="form-select shadow-sm">
+
+                                                <option value="">
+                                                    All Courses
+                                                </option>
+
+                                                <t t-foreach="courses" t-as="course">
+
+                                                    <option t-att-value="course.id">
+                                                        <t t-esc="course.name"/>
+                                                    </option>
+
+                                                </t>
+
+                                            </select>
+
+                                        </div>
+
+                                        <div class="col-md-2 d-flex align-items-end">
+
+                                            <button type="button"
+                                                    id="reset_filter"
+                                                    class="btn btn-outline-danger w-100">
+
+                                                <i class="fa fa-refresh me-1"/>
+                                                Reset
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="card shadow-lg border-0">
+
+                                <div class="card-header bg-white">
+
+                                    <h4 class="mb-0 fw-bold text-primary">
+                                        Student Directory
+                                    </h4>
+
+                                </div>
+
+                                <div class="card-body p-0">
+
+                                    <table class="table table-hover align-middle mb-0">
+
+                                        <thead class="table-info">
+
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Student</th>
+                                                <th>Parent</th>
+                                                <th>Class</th>
+                                                <th>Course</th>
+                                                <th class="text-center">Action</th>
+                                            </tr>
+
+                                        </thead>
+
+                                        <tbody id="student_table_body">
+
+                                            <t t-foreach="students" t-as="stu">
+                                            </t>
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                </div>
+
+            </t>
+        </template>
+
+    <template id="students_details" name="Student Details">
+        <t t-call="website.layout">
+
+            <div class="container-fluid py-5">
+
+                <t t-foreach="students" t-as="stu">
+                    <div class="text-center mb-5">
+                        <h2><b>Student Profile</b></h2>
+                        <div class="text-end mb-5">
+                        <a href="/student"
+                               class="btn btn-primary">
+                                Back To Student List
+                            </a>
+                    </div>
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-lg-3 col-md-4 text-center">
+
+                            <img t-if="stu.image_1920"
+                                 t-att-src="image_data_uri(stu.image_1920)"
+                                 class="img-fluid rounded shadow"
+                                 style="max-height:350px;"/>
+
+                        </div>
+
+                        <div class="col-lg-9 col-md-8">
+
+                            <table class="table table-bordered table-striped">
+
+                                <tr>
+                                    <th>Registration Code</th>
+                                    <td><t t-esc="stu.reg_code"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <td><t t-esc="stu.name"/></td>
+
+                                    <th>Parent Name</th>
+                                    <td><t t-esc="stu.p_name"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Gender</th>
+                                    <td><t t-esc="stu.gender"/></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Enrollment No</th>
+                                    <td><t t-esc="stu.eno_no"/></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Date Of Birth</th>
+                                    <td><t t-esc="stu.birth"/></td>
+
+                                    <th>Age</th>
+                                    <td><t t-esc="stu.age"/></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Birth Place</th>
+                                    <td><t t-esc="stu.b_place"/></td>
+
+                                    <th>Address</th>
+                                    <td><t t-esc="stu.address"/></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Email</th>
+                                    <td><t t-esc="stu.email"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Class</th>
+                                    <td><t t-esc="stu.class_id.name"/></td>
+
+                                    <th>Course</th>
+                                    <td><t t-esc="stu.course_id.name"/></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Division</th>
+                                    <td><t t-esc="stu.division_id.name"/></td>
+
+                                    <th>Year</th>
+                                    <td><t t-esc="stu.year"/></td>
+
+                                </tr>
+                                <tr>
+                                    <th>Mother Tongue</th>
+                                    <td><t t-esc="stu.tongue_id.name"/></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Total Marks</th>
+                                    <td><t t-esc="stu.total_marks"/></td>
+
+                                    <th>Percentage</th>
+                                    <td>
+                                        <strong>
+                                            <t t-esc="stu.percentage"/> %
+                                        </strong>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Religion</th>
+                                    <td><t t-esc="stu.religion_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Hobbies</th>
+                                    <td>
+                                        <t t-foreach="stu.hobby_ids" t-as="hob">
+                                            <span>
+                                                <t t-esc="hob.name"/> ,
+                                            </span>
+                                        </t>
+                                    </td>
+                                     <th>Languages Known</th>
+                                        <td>
+                                            <t t-foreach="stu.lunge_ids" t-as="lun">
+                                                <span>
+                                                    <t t-esc="lun.name"/> ,
+                                                </span>
+                                            </t>
+                                        </td>
+                                </tr>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </t>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>

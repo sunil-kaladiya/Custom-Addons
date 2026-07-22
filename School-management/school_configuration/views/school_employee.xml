@@ -1,0 +1,65 @@
+<odoo>
+    <record id="view_school_employee_form" model="ir.ui.view">
+        <field name="name">school.employee.form</field>
+        <field name="model">school.employee</field>
+        <field name="arch" type="xml">
+
+            <form>
+                <header>
+                    <button name="action_create_leave"
+                            string="Leave Request"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group string="EMPLOYEE DETAILS">
+                        <group>
+                            <field name="name"/>
+                            <field name="employee_code"/>
+                            <field name="role"/>
+                            <field name="gender"/>
+                            <field name="address"/>
+                        </group>
+
+                        <group>
+                            <field name="mobile"/>
+                            <field name="email"/>
+                            <field name="joining_date"/>
+                            <field name="salary"/>
+                        </group>
+                    </group>
+                    <notebook>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+
+        </field>
+    </record>
+
+    <record id="view_school_employee_list" model="ir.ui.view">
+        <field name="name">school.employee.list</field>
+        <field name="model">school.employee</field>
+        <field name="arch" type="xml">
+
+            <list>
+                <field name="name"/>
+                <field name="employee_code"/>
+                <field name="role"/>
+                <field name="mobile"/>
+                <field name="email"/>
+            </list>
+
+        </field>
+    </record>
+
+    <record id="action_school_employee" model="ir.actions.act_window">
+        <field name="name">School Employees</field>
+        <field name="res_model">school.employee</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="school_employee_root" parent="school_management_root" name="Employee"
+              action="action_school_employee" sequence="5"/>
+
+</odoo>

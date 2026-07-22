@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="student_fee_list_template" website_id="website.default_website">
+        <t t-call="website.layout">
+
+            <div id="wrap">
+
+                <div class="container mt-5 text-center">
+
+                    <h2 class="mb-2" ><b>Student List</b></h2>
+
+                    <div class="text-end">
+                        <a href="/student-fee/new"
+                           class="btn btn-primary mb-2">
+                            <i class="fa fa-plus me-1"> </i>
+                            Add New Student Fee
+                        </a>
+                    </div>
+
+                    <table class="table table-bordered">
+
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Student</th>
+                                <th>Class</th>
+                                <th>Total Fee</th>
+                                <th>Paid</th>
+                                <th>Due</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <t t-foreach="fees" t-as="fee">
+
+                                <tr t-att-class="'even-row' if fee_index % 2 == 0 else 'odd-row'">
+
+                                    <td><t t-esc="fee_index + 1"/></td>
+
+                                    <td>
+                                        <t t-esc="fee.student_id.name"/>
+                                    </td>
+
+                                    <td>
+                                        <t t-esc="fee.class_id.name"/>
+                                    </td>
+
+                                    <td>
+                                        ₹ <t t-esc="fee.total_fee"/>
+                                    </td>
+
+                                    <td class="text-success">
+                                        ₹ <t t-esc="fee.amo_pay"/>
+                                    </td>
+
+                                    <td class="text-danger">
+                                        ₹ <t t-esc="fee.due_amount"/>
+                                    </td>
+
+                                    <td>
+
+                                        <a t-att-href="'/student-fee/%s' % fee.id"
+                                           class="btn btn-dark text-white btn-md">
+                                            View
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            </t>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </t>
+    </template>
+    <template id="student_fee_detail_template">
+
+        <t t-call="website.layout">
+
+            <div class="container mt-4">
+
+                <form t-att-action="'/student-fee/update/%s' % fee.id"
+                      method="post">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           t-att-value="request.csrf_token()"/>
+
+                    <div class="card shadow mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Student Information</h5>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+                                    <label>Student Name</label>
+                                    <input type="text"
+                                           class="form-control"
+                                           t-att-value="fee.student_id.name"
+                                           readonly="readonly"/>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label>Class</label>
+                                    <input type="text"
+                                           class="form-control"
+                                           t-att-value="fee.class_id.name"
+                                           readonly="readonly"/>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label>Payment Date</label>
+                                    <input type="date"
+                                           class="form-control"
+                                           t-att-value="fee.p_date"
+                                           readonly="readonly"/>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label>Academic Year</label>
+                                    <input type="text"
+                                           name="aca_year"
+                                           class="form-control"
+                                           t-att-value="fee.aca_year"/>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label>Payment Code</label>
+                                    <input type="text"
+                                           name="py_code"
+                                           class="form-control"
+                                           t-att-value="fee.py_code"/>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card shadow mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">Fee Details</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <table class="table table-bordered">
+
+                                <thead>
+                                    <tr>
+                                        <th>Fee Type</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>School Fee</td>
+                                        <td>
+                                            <input type="number"
+                                                   name="fee_amount"
+                                                   class="form-control"
+                                                   t-att-value="fee.fee_amount"/>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Exam Fee</td>
+                                        <td>
+                                            <input type="number"
+                                                   name="exam_fee"
+                                                   class="form-control"
+                                                   t-att-value="fee.exam_fee"/>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Other Fee</td>
+                                        <td>
+                                            <input type="number"
+                                                   name="other_fee"
+                                                   class="form-control"
+                                                   t-att-value="fee.other_fee"/>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <div class="card shadow mb-4">
+
+                                <div class="card-header bg-success text-white">
+                                    <h5 class="mb-0">Transport Details</h5>
+                                </div>
+
+                                <div class="card-body">
+
+                                    <div class="form-check mb-3">
+
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               id="transport"
+                                               name="transport"
+                                               t-att-checked="'checked' if fee.transport else None"/>
+
+                                        <label class="form-check-label">
+                                            Transport Enabled
+                                        </label>
+
+                                    </div>
+
+                                    <div t-if="fee.transport">
+
+                                        <label>Transport Fee</label>
+
+                                        <input type="number"
+                                               name="transport_fee"
+                                               class="form-control"
+                                               t-att-value="fee.transport_fee"/>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="card shadow mb-4">
+
+                                <div class="card-header bg-info text-white">
+                                    <h5 class="mb-0">Hostel Details</h5>
+                                </div>
+
+                                <div class="card-body">
+
+                                    <div class="form-check mb-3">
+
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               id="hostel"
+                                               name="hostel"
+                                               t-att-checked="'checked' if fee.hostel else None"/>
+
+                                        <label class="form-check-label">
+                                            Hostel Enabled
+                                        </label>
+
+                                    </div>
+
+                                    <div t-if="fee.hostel">
+
+                                        <label>Hostel Fee</label>
+
+                                        <input type="number"
+                                               name="hos_fee"
+                                               class="form-control"
+                                               t-att-value="fee.hos_fee"/>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card shadow mb-4">
+
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="mb-0">Payment Summary</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <label>Total Fee</label>
+                                    <input type="number"
+                                           class="form-control"
+                                           t-att-value="fee.total_fee"
+                                           readonly="readonly"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Due Amount</label>
+                                    <input type="number"
+                                           class="form-control text-danger"
+                                           t-att-value="fee.due_amount"
+                                           readonly="readonly"/>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label>Paid Amount</label>
+                                    <input type="number"
+                                           name="amo_pay"
+                                           class="form-control text-success"
+                                           t-att-value="fee.amo_pay"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Payment Mode</label>
+
+                                    <select name="payment_mode" class="form-control">
+                                        <option value="cash"
+                                                t-att-selected="'selected' if fee.payment_mode == 'cash' else None">
+                                            Cash
+                                        </option>
+
+                                        <option value="online"
+                                                t-att-selected="'selected' if fee.payment_mode == 'online' else None">
+                                            Online
+                                        </option>
+                                    </select>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="text-center mb-5">
+
+                        <button type="submit"
+                                class="btn btn-success px-5">
+                            Save Changes
+                        </button>
+
+                        <a href="/student-fees"
+                           class="btn btn-secondary px-5">
+                            Back
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </t>
+
+    </template>
+
+
+    <template id="student_fee_create_template">
+        <t t-call="website.layout">
+
+            <div class="container mt-5">
+
+                <div class="card shadow">
+
+                    <div class="card-header bg-primary text-white">
+                        <h4>Add New Student Fee</h4>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form action="/student-fee/create"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+
+                            <div class="row">
+
+                                <div class="card-body">
+                                    <div class="row">
+
+                                        <div class="col-md-6 mb-3">
+                                            <label>Student</label>
+
+                                            <select name="student_id"
+                                                    class="form-control"
+                                                    required="required">
+
+                                                <option value="">
+                                                    Select Student
+                                                </option>
+
+                                                <t t-foreach="students" t-as="student">
+
+                                                    <option t-att-value="student.id">
+                                                        <t t-esc="student.name"/>
+                                                    </option>
+
+                                                </t>
+
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label>Class</label>
+
+                                            <select name="class_id"
+                                                    class="form-control"
+                                                    required="required">
+
+                                                <option value="">
+                                                    Select Class
+                                                </option>
+
+                                                <t t-foreach="classes" t-as="class">
+
+                                                    <option t-att-value="class.id">
+                                                        <t t-esc="class.name"/>
+                                                    </option>
+
+                                                </t>
+
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label>Payment Date</label>
+                                            <input type="date"
+                                                   name="pay_date"
+                                                   class="form-control"
+                                                   t-att-value="p_date"/>
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label>Academic Year</label>
+                                            <input type="text"
+                                                   name="aca_year"
+                                                   class="form-control"
+                                                   t-att-value="aca_year"/>
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label>Payment Code</label>
+                                            <input type="text"
+                                                   name="py_code"
+                                                   class="form-control"
+                                                   t-att-value="py_code"/>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card shadow mb-4">
+                                <div class="card-header bg-info text-white">
+                                    <h5 class="mb-0">Fee Details</h5>
+                                </div>
+
+                                <div class="card-body">
+
+                                    <table class="table table-bordered">
+
+                                        <thead>
+                                            <tr>
+                                                <th>Fee Type</th>
+                                                <th>Amount</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+
+                                            <tr>
+                                                <td>School Fee</td>
+                                                <td>
+                                                    <input type="number"
+                                                           name="fee_amount"
+                                                           class="form-control"
+                                                           t-att-value="fee_amount"/>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Exam Fee</td>
+                                                <td>
+                                                    <input type="number"
+                                                           name="exam_fee"
+                                                           class="form-control"
+                                                           t-att-value="exam_fee"/>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Other Fee</td>
+                                                <td>
+                                                    <input type="number"
+                                                           name="other_fee"
+                                                           class="form-control"
+                                                           t-att-value="other_fee"/>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+
+                                    <div class="card shadow mb-4">
+
+                                        <div class="card-header bg-success text-white">
+                                            <h5 class="mb-0">Transport Details</h5>
+                                        </div>
+
+                                        <div class="card-body row">
+
+                                            <div class="form-check mb-2 col-md-5">
+
+                                                <input class="form-check-input ms-2"
+                                                       type="checkbox"
+                                                       id="transport"
+                                                       name="transport"/>
+
+                                                <label class="form-check-label ms-1">
+                                                    Transport Enabled
+                                                </label>
+                                            </div>
+                                            <div class="col-md-4">
+                                                 <label>Transport KM</label>
+
+                                                <input type="number"
+                                                       name="transport_km"
+                                                       class="form-control"
+                                                       placeholder="Enter KM"/>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <div class="card shadow mb-4">
+
+                                        <div class="card-header bg-info text-white">
+                                            <h5 class="mb-0">Hostel Details</h5>
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <div class="form-check mb-3">
+
+                                                <input class="form-check-input"
+                                                       type="checkbox"
+                                                       id="hostel"
+                                                       name="hostel"/>
+
+                                                <label class="form-check-label">
+                                                    Hostel Enabled
+                                                </label>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Save
+                            </button>
+
+                            <a href="/student-fees"
+                               class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>

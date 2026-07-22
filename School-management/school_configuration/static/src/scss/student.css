@@ -1,0 +1,68 @@
+
+.even-row {
+        background-color: #f0f0f0;
+    }
+.odd-row {
+        background-color: #ffffff;
+    }
+
+
+.table-hover tbody tr:hover{
+    transform: scale(1.01);
+    transition: 0.3s;
+    background: #f8fafc;
+}
+
+.card{
+    border-radius:16px;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    border:none;
+}
+
+.btn-primary:hover{
+    opacity:0.9;
+}
+
+.table td,
+.table th{
+    vertical-align:middle;
+}
+
+
+
+
+
+
+
+.form-select{
+    height:50px;
+    border-radius:12px;
+    border:1px solid #dbe4f0;
+    font-weight:500;
+}
+
+.form-select:focus{
+    box-shadow:0 0 10px rgba(79,70,229,.25);
+}
+
+.card{
+    border-radius:18px;
+}
+
+#reset_filter{
+    height:50px;
+    border-radius:12px;
+}
+
+.shadow-lg{
+    box-shadow:0 10px 25px rgba(0,0,0,.08)!important;
+}
+
+
+
+
+
+

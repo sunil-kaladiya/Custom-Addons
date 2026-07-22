@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+
+    <record id="class_division_from" model="ir.ui.view">
+        <field name="name">Class Division Form</field>
+        <field name="model">division.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                            <field name="name"/>
+                    </group>
+                      <notebook>
+                          <page name="class" string="class" >
+                               <list>
+                                   <field name="stud_ids"/>
+                               </list>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="class_division_list" model="ir.ui.view">
+        <field name="name">Class Division List</field>
+        <field name="model">division.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_class_division" model="ir.actions.act_window">
+        <field name="name">Division</field>
+        <field name="res_model">division.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="class_division_menu" parent="configuration_root" name="Division" action="action_class_division"/>
+
+
+</odoo>

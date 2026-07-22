@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+
+<!--    <t t-name="school_configuration.MeritList" owl="1">-->
+
+<!--        <div class="card shadow">-->
+
+<!--            <div class="card-header bg-primary text-white">-->
+<!--                <h2>Student Merit List</h2>-->
+<!--            </div>-->
+
+<!--            <div class="card-body">-->
+
+<!--                <div class="mb-3">-->
+
+<!--                    <button class="btn btn-primary me-2" t-on-click="() => this.loadMerit('round1')">-->
+<!--                        Round 1-->
+<!--                    </button>-->
+
+<!--                    <button class="btn btn-primary me-2" t-on-click="() => this.loadMerit('round2')">-->
+<!--                        Round 2-->
+<!--                    </button>-->
+
+<!--                    <button class="btn btn-primary me-2" t-on-click="() => this.loadMerit('round3')">-->
+<!--                        Round 3-->
+<!--                    </button>-->
+
+<!--                    <button class="btn btn-info" t-on-click="() => this.loadMerit('waiting')">-->
+<!--                        Waiting-->
+<!--                    </button>-->
+
+<!--                </div>-->
+
+<!--                <table class="table table-bordered">-->
+
+<!--                    <thead>-->
+
+<!--                        <tr>-->
+<!--                            <th>Rank</th>-->
+<!--                            <th>Name</th>-->
+<!--                            <th>Course</th>-->
+<!--                            <th>Round</th>-->
+<!--                            <th>Date</th>-->
+<!--                            <th>Status</th>-->
+<!--                        </tr>-->
+
+<!--                    </thead>-->
+
+<!--                    <tbody>-->
+
+<!--                        <tr t-foreach="state.merits" t-as="m" t-key="m.merit_no">-->
+
+<!--                            <td>-->
+<!--                                <t t-esc="m.merit_no"/>-->
+<!--                            </td>-->
+
+<!--                            <td>-->
+<!--                                <t t-esc="m.name"/>-->
+<!--                            </td>-->
+
+<!--                            <td>-->
+<!--                                <t t-esc="m.course"/>-->
+<!--                            </td>-->
+
+<!--                            <td>-->
+<!--                                <t t-esc="m.merit_type"/>-->
+<!--                            </td>-->
+
+<!--                            <td>-->
+<!--                                <t t-esc="m.merit_date"/>-->
+<!--                            </td>-->
+
+<!--                            <td>-->
+
+<!--                                <span class="badge bg-success">-->
+<!--                                    <t t-esc="m.status"/>-->
+<!--                                </span>-->
+
+<!--                            </td>-->
+
+<!--                        </tr>-->
+
+<!--                    </tbody>-->
+
+<!--                </table>-->
+
+<!--            </div>-->
+
+<!--        </div>-->
+
+<!--    </t>-->
+
+</templates>

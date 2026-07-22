@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <menuitem id="school_management_root" name="School Management"/>
+
+    <menuitem id="application_root" parent="school_management_root" name="Application" sequence="18"/>
+
+    <menuitem id="fee_management_root" parent="school_management_root" name="Fee Management" sequence="45"/>
+
+    <menuitem id="configuration_root" parent="school_management_root" name="Configuration" sequence="50"/>
+
+
+</odoo>

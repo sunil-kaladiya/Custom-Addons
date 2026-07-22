@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+
+    <record id="view_students_model_form" model="ir.ui.view">
+        <field name="name">students.form</field>
+        <field name="model">students.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+
+                    <button name="action_open_attendance_wizard" string="Attendance" type="object" class="btn-primary"/>
+
+                </header>
+                <sheet>
+                        <group>
+                            <group>
+                                <field name="reg_code" readonly="1"/>
+                                <field name="roll"/>
+                                <field name="name"/>
+                                <field name="p_name"/>
+                            </group>
+                            <group>
+                                <field name="image_1920" class="oe_avatar" widget="image"/>
+                            </group>
+                        </group>
+
+
+                        <group string="BASIC INFORMATION">
+                            <group>
+                                <field name="gender"/>
+                                <field name="eno_no"/>
+                                <field name="year"/>
+                            </group>
+                            <group>
+                                <field name="birth"/>
+                                <field name="b_place"/>
+                                <field name="age"/>
+                            </group>
+                        </group>
+
+                        <group string="PERSONAL DETAILS">
+                            <group>
+                                <field name="religion_id"/>
+                                <field name="address"/>
+                            </group>
+                            <group>
+                                <field name="tongue_id"/>
+                                <field name="email"/>
+                            </group>
+                        </group>
+
+                        <group string="ADDITIONAL DETAILS">
+                            <group>
+                                <field name="lunge_ids" widget="many2many_tags"/>
+                            </group>
+                            <group>
+                                <field name="hobby_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+
+                         <group string="EDUCATIONAL DETAILS">
+                            <group>
+                                <field name="class_id"/>
+                                <field name="course_id"/>
+                            </group>
+                            <group>
+                                <field name="division_id"/>
+                            </group>
+                        </group>
+                        <group string="OLD SCHOOL">
+                            <field name="old_school"/>
+                            <group invisible="not old_school">
+                                <field name="old_school_id"/>
+                                <field name="old_school_address"/>
+                                <field name="old_school_result" widget="pdf_viewer"/>
+                            </group>
+                        </group>
+                     <notebook>
+                         <page name="result" string="Result">
+                             <list>
+                                 <field name="result_ids"/>
+                             </list>
+                         </page>
+                    </notebook>
+                    <group>
+                        <group>
+                        </group>
+                        <group style="text-align:right;padding-right:20px;">
+                            <field name="total_marks" readonly="1"/>
+                            <field name="percentage" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_students_model_list" model="ir.ui.view">
+        <field name="name">students.list</field>
+        <field name="model">students.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="roll"/>
+                <field name="name"/>
+                <field name="gender"/>
+                <field name="year"/>
+                <field name="eno_no"/>
+                <field name="class_id"/>
+                <field name="course_id"/>
+                <field name="division_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_students_model_search" model="ir.ui.view">
+        <field name="name">students.search</field>
+        <field name="model">students.model</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="roll"/>
+                <field name="name"/>
+                <field name="gender"/>
+                 <field name="year"/>
+                <field name="eno_no"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_students_model_act_window" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">students.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="student_student_menu" parent="school_management_root" name="Student"
+              action="action_students_model_act_window" sequence="20"/>
+
+</odoo>

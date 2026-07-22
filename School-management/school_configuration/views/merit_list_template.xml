@@ -1,0 +1,81 @@
+
+<odoo>
+
+    <template id="merit_list_template" name="Merit List" website_id="website.default_website">
+
+        <t t-call="website.layout">
+
+            <div class="container mt-5 mb-5">
+
+                <div class="card shadow">
+
+                    <div class="card-header bg-primary text-center text-white">
+                        <h2>STUDENT MERIT LIST</h2>
+                    </div>
+
+                    <div class="container mt-5 merit_container">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                 <select id="course_id" class="form-select mb-3">
+                                    <option value="">Select Course</option>
+                                    <t t-foreach="courses" t-as="c">
+                                        <option t-att-value="c.id">
+                                            <t t-esc="c.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <button class="btn btn-primary merit_btn" data-type="round1">
+                                Round 1
+                            </button>
+
+                            <button class="btn btn-primary merit_btn" data-type="round2">
+                                Round 2
+                            </button>
+
+                            <button class="btn btn-primary merit_btn" data-type="round3">
+                                Round 3
+                            </button>
+
+                            <button class="btn btn-info merit_btn" data-type="waiting">
+                                Waiting
+                            </button>
+                        </div>
+
+                        <table class="table table-bordered">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Registration No</th>
+                                    <th>Name</th>
+                                    <th>Course</th>
+                                    <th>Round</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="result">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </t>
+
+    </template>
+
+
+</odoo>

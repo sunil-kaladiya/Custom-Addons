@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<odoo>
+
+    <template id="portal_student_menu" customize_show="True" inherit_id="portal.portal_my_home" priority="20">
+
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+
+            <div t-if="portal_student_category_enable" class="o_portal_category row g-2 mt-3" id="portal_student_category"/>
+
+        </xpath>
+
+       <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+
+            <t t-set="portal_student_category_enable" t-value="True"/>
+
+        </xpath>
+
+        <div id="portal_student_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="''"/>
+                <t t-set="title">Students</t>
+                <t t-set="url" t-value="'/my/students'"/>
+                <t t-set="text">View Student List</t>
+                <t t-set="placeholder_count" t-value="'student_count'"/>
+            </t>
+        </div>
+
+    </template>
+
+    <template id="portal_student_list">
+        <t t-call="portal.portal_layout">
+
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <div class="o_student_portal">
+
+                <h2 class="mb-4">Student List</h2>
+
+                <table class="table table-striped">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Roll</th>
+                            <th>Name</th>
+                            <th>Parents</th>
+                            <th>Gender</th>
+                            <th>DOB</th>
+                            <th>Class</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <t t-foreach="students" t-as="student">
+
+                            <tr class="student_row">
+
+                                <td><t t-esc="student.roll"/></td>
+                                <td><t t-esc="student.name"/></td>
+                                <td><t t-esc="student.p_name"/></td>
+                                <td><t t-esc="student.gender"/></td>
+                                <td><t t-esc="student.birth"/></td>
+                                <td><t t-esc="student.class_id.name"/></td>
+
+                            </tr>
+
+                        </t>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </t>
+
+    </template>
+
+</odoo>

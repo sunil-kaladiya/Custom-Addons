@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+    <record id="school_student_fee_from" model="ir.ui.view">
+        <field name="name">School Student Fee Form</field>
+        <field name="model">school.student.fee</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="%(action_student_fee_receipt)d"
+                            string="Print Receipt"
+                            type="action"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group string="STUDENT DETAILS">
+                        <group>
+                            <field name="student_id"/>
+                            <field name="address"/>
+                        </group>
+                        <group>
+                             <field name="class_id"/>
+                             <field name="p_date"/>
+                             <field name="aca_year"/>
+                        </group>
+                    </group>
+                    <group string="SCHOOL FEE">
+                         <group>
+                             <field name="py_code"/>
+                             <field name="fee_amount"/>
+                             <field name="exam_fee"/>
+                             <field name="other_fee"/>
+                        </group>
+                        <group>
+                            <field name="total_fee"/>
+                            <field name="amo_pay"/>
+                            <field name="due_amount"/>
+                            <field name="payment_mode"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="TRANSPORT FEE">
+                            <field name="transport"/>
+                                <group invisible="not transport">
+                                    <field name="p_address"/>
+                                    <field name="transport_km"/>
+                                    <field name="transport_fee"/>
+                                </group>
+                        </group>
+                         <group string="HOSTEL FEE">
+                            <field name="hostel"/>
+                                <group invisible="not hostel">
+                                    <field name="hos_fee"/>
+                                </group>
+                        </group>
+                    </group>
+                     <notebook>
+                     </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="school_student_fee_list" model="ir.ui.view">
+        <field name="name">School Student Fee List</field>
+        <field name="model">school.student.fee</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="fee_amount"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_school_student_fee" model="ir.actions.act_window">
+        <field name="name">Student Fee</field>
+        <field name="res_model">school.student.fee</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="school_student_fee_menu" parent="fee_management_root" name="Student Fee" action="action_school_student_fee"/>
+
+
+</odoo>

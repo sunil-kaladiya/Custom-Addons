@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_school_attendance_form" model="ir.ui.view">
+        <field name="name">school.attendance.form</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="stud_id"/>
+                        <field name="attendance_date"/>
+                        <field name="status"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_attendance_list" model="ir.ui.view">
+        <field name="name">school.attendance.list</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="attendance_date"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+     <record id="view_school_attendance_calendar" model="ir.ui.view">
+        <field name="name">school.attendance.calendar</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <calendar
+                string="Attendance Calendar"
+                date_start="attendance_date"
+                color="status">
+
+                <field name="stud_id"/>
+                <field name="status"/>
+
+            </calendar>
+        </field>
+    </record>
+
+
+    <record id="action_school_attendance" model="ir.actions.act_window">
+        <field name="name">Attendance</field>
+        <field name="res_model">school.attendance</field>
+        <field name="view_mode">list,form,calendar</field>
+    </record>
+
+    <menuitem id="school_attendance_menu" parent="configuration_root" name="Attendance" action="action_school_attendance"/>
+
+</odoo>

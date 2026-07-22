@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+
+    <record id="student_religion_from" model="ir.ui.view">
+        <field name="name">Religion Model Form</field>
+        <field name="model">religion.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                            <field name="name"/>
+                    </group>
+                     <notebook>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="student_religion_list" model="ir.ui.view">
+        <field name="name">Religion Model List</field>
+        <field name="model">religion.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_student_religion" model="ir.actions.act_window">
+        <field name="name">Religion</field>
+        <field name="res_model">religion.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <menuitem id="student_religion_menu" parent="configuration_root" name="Religion" action="action_student_religion"/>
+
+
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hostel_management_form" model="ir.ui.view">
+        <field name="name">Hostel Management form</field>
+        <field name="model">hostel.management</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group string="STUDENT DETAILS">
+                        <group>
+                            <field name="stud_id"/>
+                            <field name="student_id"/>
+                            <field name="class_id"/>
+                            <field name="address"/>
+                        </group>
+                        <group>
+                            <field name="rector_id"/>
+                            <field name="stud_rooms"/>
+                            <field name="P_contact"/>
+                            <field name="j_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hostel_management_list" model="ir.ui.view">
+        <field name="name">Hostel Management List</field>
+        <field name="model">hostel.management</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="stud_id"/>
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="address"/>
+                <field name="stud_rooms"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="access_hostel_management" model="ir.actions.act_window">
+        <field name="name">Hostel</field>
+        <field name="res_model">hostel.management</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="hostel_management_menu" parent="school_management_root" name="Hostel Management"
+               action="access_hostel_management" sequence="46"/>
+</odoo>

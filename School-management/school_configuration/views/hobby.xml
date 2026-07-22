@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+
+    <record id="student_hobby_from" model="ir.ui.view">
+        <field name="name">Student Hobby Form</field>
+        <field name="model">hobby.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                            <field name="name"/>
+                    </group>
+                     <notebook>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="student_hobby_list" model="ir.ui.view">
+        <field name="name">Student Hobby List</field>
+        <field name="model">hobby.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_student_hobby" model="ir.actions.act_window">
+        <field name="name">Hobby</field>
+        <field name="res_model">hobby.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="student_hobby_menu" parent="configuration_root" name="Hobby" action="action_student_hobby"/>
+
+
+</odoo>
