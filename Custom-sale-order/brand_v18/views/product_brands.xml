@@ -1,0 +1,100 @@
+<odoo>
+
+    <record id="product_brand_calendar" model="ir.ui.view">
+        <field name="name">product.brand.calendar</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <calendar string="Brands" date_start="start_date">
+                <field name="name"/>
+                <field name="com_name"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="product_brand_form" model="ir.ui.view">
+        <field name="name">product.brand.form</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="image" widget="image"/>
+                        <field name="active"/>
+                        <field name="com_name"/>
+                    </group>
+                     <notebook>
+                        <page string="Products">
+                            <field name="product_ids"
+                                   mode="kanban,form">
+                                <kanban>
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <div class="o_kanban_record">
+                                                <strong>
+                                                    <field name="name"/>
+                                                </strong>
+                                            </div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="product_brand_list" model="ir.ui.view">
+        <field name="name">product.brand.list</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="com_name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="product_brand_kanban" model="ir.ui.view">
+        <field name="name">product.brand.kanban</field>
+        <field name="model">product.brand</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="o_kanban_card">
+                            <div class="o_kanban_image">
+                                <field name="image" widget="image"/>
+                            </div>
+                            <div class="o_kanban_details">
+                                <strong>
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+                            <footer>
+                                <span>
+                                    <field name="com_name"/>
+                                </span>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_product_brand_window" model="ir.actions.act_window">
+        <field name="name">Brand</field>
+        <field name="res_model">product.brand</field>
+        <field name="view_mode">list,form,kanban,calendar</field>
+    </record>
+
+
+     <menuitem id="product_brand_manu" name="Brand" action="action_product_brand_window"/>
+
+</odoo>

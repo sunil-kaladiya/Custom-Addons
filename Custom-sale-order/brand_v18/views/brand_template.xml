@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <template id="brand_custom" name="brand_custom" website_id="website.default_website">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <h2 class="text-center mb-4">Our Brands</h2>
+                      <div class="row">
+                    <t t-foreach="brands" t-as="br">
+                        <div class="col-md-3 col-sm-6 mb-4">
+                            <div class="p-4 border rounded shadow-sm text-center h-100">
+
+                                <a t-att-href="'/brands/product?brand_id=%s' % br.id"
+                                   class="text-decoration-none">
+                                  <div class="brand-img-wrapper d-flex align-items-center justify-content-center">
+                                     <t t-if="br.image">
+                                        <img t-att-src="'/web/image/product.brand/%s/image' % br.id"
+                                             class="img-fluid mb-2"/>
+                                    </t>
+                                  </div>
+                                    <h4 class="mt-2">
+                                        <t t-esc="br.name"/>
+                                    </h4>
+                                    <span>
+                                        <t t-esc="br.com_name"/>
+                                    </span>
+
+                                </a>
+
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                </div>
+            </t>
+     </template>
+
+     <template id="brand_products" name="Brand Products">
+        <t t-call="website.layout">
+            <div class="container mt-4">
+                <div class="">
+                    <h3>
+                    Brands of :<span t-esc="brand.name"/>
+                    </h3>
+                     <a t-attf-href="/brands" class="btn btn-primary ">
+                          Book to Brands page
+                     </a>
+                </div>
+
+                <div class="row mt-3">
+                    <t t-foreach="products" t-as="product">
+                        <div class="col-md-3 mb-4">
+                            <div class="card h-100 brand-img-wrapper d-flex align-items-center justify-content-center">
+                                <t t-if="product.image_1920">
+                                    <img t-att-src="'/web/image/product.template/%s/image_1920' % product.id"
+                                         class="card-img-top"/>
+                                    </t>
+                                <div class="card-body text-center">
+                                    <h6 t-esc="product.name"/>
+                                    <a t-att-href="'/shop/product/%s' % product.id"
+                                       class="btn btn-outline-primary btn-sm">
+                                        View Product
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>

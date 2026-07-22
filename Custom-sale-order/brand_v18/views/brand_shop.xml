@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<odoo>
+    <template id="shop_brand_label_inherit" inherit_id="website_sale.products">
+        <xpath expr="//div[contains(@class,'oe_website_sale')]" position="before">
+            <t t-if="request.params.get('brand_id')">
+                <div class="container mt-3 mb-3">
+<!--                    <h6>-->
+<!--&lt;!&ndash;                        <t t-esc="request.env['product.brand'].sudo().browse(int(request.params.get('brand_id'))).name"/>&ndash;&gt;-->
+<!--                    </h6>-->
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>
+
+

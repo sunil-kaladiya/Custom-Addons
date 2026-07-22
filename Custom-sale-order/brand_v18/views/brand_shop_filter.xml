@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="brand_checkbox_filter"
+              inherit_id="website_sale.products_attributes"
+              name="Brand Checkbox Filter">
+
+        <xpath expr="//div[contains(@class,'accordion-item')][1]"
+               position="before">
+
+            <t t-set="brands"
+               t-value="request.env['product.brand'].sudo().search([('active','=',True)])"/>
+
+<!--             <t t-foreach="attributes" t-as="a">-->
+                    <div class="accordion-item nav-item mb-1 rounded-0">
+                        <h6 class="accordion-header">
+                            <button class="accordion-button px-0 bg-transparent shadow-none collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#brand_filter"
+                                    aria-expanded="false">
+                                <b class=""> Brand </b>
+                            </button>
+                        </h6>
+
+
+                            <div id="brand_filter" class="accordion-collapse collapse">
+                                <div class="accordion-body px-0">
+
+                                        <t t-foreach="brands" t-as="b">
+                                            <div class="form-check mb-1">
+
+                                                <input type="checkbox"
+                                                       name="brands"
+                                                       t-att-value="b.id"
+                                                       class="form-check-input"
+                                                       t-att-checked="'checked' if selected_brands and b.id in selected_brands else None"
+                                                       onchange="this.form.submit()"/>
+
+                                                       <label  t-field="b.name"/>
+                                            </div>
+                                        </t>
+                                </div>
+                            </div>
+
+                    </div>
+<!--             </t>-->
+        </xpath>
+    </template>
+</odoo>

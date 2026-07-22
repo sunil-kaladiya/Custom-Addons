@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+       <template id="product_id_inherit" inherit_id="website_sale.products_item">
+        <xpath expr="//a[contains(@class,'text-primary-emphasis')]" position="after">
+            <div>
+                <attribute name="t-att-data-brand-id" class="oe_product brand_att">
+                Brand :<t t-esc="product.brand_id.name"/>
+            </attribute>
+            </div>
+        </xpath>
+
+    </template>
+    <template id="products_id" inherit_id="website_sale.product">
+        <xpath expr="//h1[@itemprop='name']" position="after">
+            <div>
+                <span class="brand_att">
+                     <b>Brand :</b>
+                    <t t-esc="product.brand_id.name"/>
+                </span>
+            </div>
+        </xpath>
+    </template>
+</odoo>
