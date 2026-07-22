@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+        <record id="base_view_peasants_model_form" model="ir.ui.view">
+            <field name="name">res.peasants.property.form.inherit</field>
+            <field name="model">peasants.model</field>
+            <field name="priority">2</field>
+            <field name="inherit_id" ref="hospital.view_peasants_model_form"/>
+             <field name="arch" type="xml">
+                    <xpath expr="//field[@name='sex']" position="after">
+                        <field name="doc"/>
+                    </xpath>
+                      <xpath expr="//field[@name='sex']" position="before">
+                            <field name="family"/>
+                        </xpath>
+                        <xpath expr="//field[@name='birth']" position="after">
+                            <field name="j_date"/>
+                        </xpath>
+             </field>
+        </record>
+
+</odoo>

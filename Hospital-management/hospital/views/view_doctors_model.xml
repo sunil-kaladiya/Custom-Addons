@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+<!--      <record model="ir.actions.server" id="action_peasants_views">-->
+<!--        <field name="name">Delete rec</field>-->
+<!--        <field name="model_id" ref="hospital.model_hospital_model"/>-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="code">-->
+<!--          for rec in records:-->
+<!--             rec.unlink()-->
+<!--        </field>-->
+<!--      </record>-->
+<!--        <record model="ir.actions.server" id="action_peasants_views">-->
+<!--        <field name="name">merge rec</field>-->
+<!--        <field name="model_id" ref="hospital.model_hospital_model"/>-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="code">-->
+
+<!--        </field>-->
+<!--    </record>-->
+<!--    <record id="view_hospital_model_form" model="ir.ui.view">-->
+<!--        <field name="name">hospital.form</field>-->
+<!--        <field name="model">hospital.model</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form>-->
+<!--                <header>-->
+<!--                   <button name="check_orm" string="add" type="object" class="btn-secondary"/>-->
+<!--                </header>-->
+<!--                <sheet>-->
+<!--                    <group>-->
+<!--                        <field name="name"/>-->
+<!--                        <field name="doctor_id"/>-->
+<!--                        <field name="specialties"/>-->
+<!--                    </group>-->
+<!--                    <notebook>-->
+<!--                    </notebook>-->
+<!--                </sheet>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="view_hospital_model_list" model="ir.ui.view">-->
+<!--        <field name="name">hospital.list</field>-->
+<!--        <field name="model">hospital.model</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <list>-->
+<!--                <field name="name"/>-->
+<!--                <field name="doctor_id"/>-->
+<!--                <field name="specialties"/>-->
+<!--            </list>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="view_hospital_model_search" model="ir.ui.view">-->
+<!--        <field name="name">hospital.search</field>-->
+<!--        <field name="model">hospital.model</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <search>-->
+<!--                <field name="name"/>-->
+<!--                <field name="doctor_id"/>-->
+<!--                <field name="specialties"/>-->
+<!--            </search>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="action_hospital_model_act_window" model="ir.actions.act_window">-->
+<!--        <field name="name">Doctors</field>-->
+<!--        <field name="res_model">hospital.model</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+</odoo>

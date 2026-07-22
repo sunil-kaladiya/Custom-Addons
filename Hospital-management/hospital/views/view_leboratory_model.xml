@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+    <record id="view_laboratory_model_form" model="ir.ui.view">
+        <field name="name">laboratory.form</field>
+        <field name="model">laboratory.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+<!--                     <field name="p_report" widget="statusbar"/>-->
+                </header>
+                <sheet>
+                    <group>
+                    <group>
+                        <field name="peasant_id"/>
+                        <field name="peas_id"/>
+                        <field name="blood"/>
+                        <field name="insurance"/>
+                        <field name="pluse"/>
+                    </group>
+                    <group>
+                        <field name="Oxygen"/>
+                        <field name="B_pressure"/>
+                        <field name="weight"/>
+                        <field name="family"/>
+<!--                        <field name="date"/>-->
+                    </group>
+
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_laboratory_model_list" model="ir.ui.view">
+        <field name="name">laboratory.list</field>
+        <field name="model">laboratory.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="peasant_id"/>
+                <field name="peas_id"/>
+                <field name="blood"/>
+                <field name="insurance"/>
+                <field name="pluse"/>
+                <field name="Oxygen"/>
+                <field name="B_pressure"/>
+                <field name="weight"/>
+                <field name="family"/>
+<!--                <field name="date"/>-->
+            </list>
+        </field>
+    </record>
+
+    <record id="action_laboratory_model_act_window" model="ir.actions.act_window">
+        <field name="name">Laboratory</field>
+        <field name="res_model">laboratory.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

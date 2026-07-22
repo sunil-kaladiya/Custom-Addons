@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hospital_model_user,access_hospital_model_user,model_hospital_model,base.group_user,1,1,1,1
+access_peasants_model_user,access_peasants_model_user,model_peasants_model,base.group_user,1,1,1,1
+access_report_model_user,access_report_model_user,model_report_model,base.group_user,1,1,1,1
+access_laboratory_model_user,access_laboratory_model_user,model_laboratory_model,base.group_user,1,1,1,1
+access_hospital_doctors_user,access_hospital_doctors_user,model_hospital_doctors,base.group_user,1,1,1,1

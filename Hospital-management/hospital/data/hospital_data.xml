@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <record id="website.default_website" model="website">
+           <field name="name">Hospital Management</field>
+   </record>
+
+   <record id="home_page" model="website.page">
+        <field name="url">/hospital</field>
+        <field name="is_published">True</field>
+        <field name="view_id" ref="hospital.hospital_custom" />
+        <field name="track">True</field>
+        <field name="website_meta_description">This is the services of the website</field>
+    </record>
+
+    <record id="home_manu" model="website.menu">
+        <field name="name">Home</field>
+        <field name="url">/hospital</field>
+        <field name="page_id" ref="hospital.home_page" />
+        <field name="parent_id" ref="website.main_menu" />
+    </record>
+
+
+     <record id="appointment_page" model="website.page">
+        <field name="url">/appointment</field>
+        <field name="is_published">True</field>
+        <field name="view_id" ref="hospital.hospital_labo_custom" />
+        <field name="track">True</field>
+        <field name="website_meta_description">This is the services of the website</field>
+    </record>
+
+    <record id="appointment_manu" model="website.menu">
+        <field name="name">Appointment</field>
+        <field name="url">/appointment</field>
+        <field name="page_id" ref="hospital.appointment_page" />
+        <field name="parent_id" ref="website.main_menu" />
+    </record>
+
+    <record id="doctors_page" model="website.page">
+        <field name="url">/doctors</field>
+        <field name="is_published">True</field>
+        <field name="view_id" ref="hospital.doctor_list_page" />
+        <field name="track">True</field>
+        <field name="website_meta_description">This is the services of the website</field>
+    </record>
+
+    <record id="doctors_manu" model="website.menu">
+        <field name="name">Doctors</field>
+        <field name="url">/doctors</field>
+        <field name="page_id" ref="hospital.doctors_page" />
+        <field name="parent_id" ref="website.main_menu" />
+    </record>
+
+    <record id="patients_page" model="website.page">
+        <field name="url">/patient</field>
+        <field name="is_published">True</field>
+        <field name="view_id" ref="hospital.patient_detail_page" />
+        <field name="track">True</field>
+        <field name="website_meta_description">This is the services of the website</field>
+    </record>
+
+    <record id="patient_manu" model="website.menu">
+        <field name="name">Patient</field>
+        <field name="url">/patient</field>
+        <field name="page_id" ref="hospital.patients_page" />
+        <field name="parent_id" ref="website.main_menu" />
+    </record>
+
+</odoo>

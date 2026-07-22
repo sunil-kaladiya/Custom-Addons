@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+
+    <record id="view_peasants_model_form" model="ir.ui.view">
+        <field name="name">peasants.form</field>
+        <field name="model">peasants.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+<!--                    <button name="check_ref" string="add" type="object" class="btn-secondary"/>-->
+<!--                    <button name="check_update" string="update" type="object" class="btn-secondary"/>-->
+<!--                    <button name="check_copy" string="copy" type="object" class="btn-secondary"/>-->
+<!--                    <button name="check_unlink" string="unlink" type="object" class="btn-secondary"/>-->
+<!--                    <button name="check_btn" string="check" type="object" class="btn-secondary"/>-->
+                </header>
+                <sheet>
+                     <field name="image_1920" class="oe_avatar" widget="image"/>
+                    <group>
+                    <group>
+                        <field name="peasants_id"/>
+                        <field name="name"/>
+                        <field name="sex"/>
+                        <field name="birth"/>
+                    </group>
+
+                    </group>
+                    <notebook>
+                        <page name="peasants" string="Leboratory">
+                            <field name="lebo_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_peasants_model_list" model="ir.ui.view">
+        <field name="name">peasants.list</field>
+        <field name="model">peasants.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="peasants_id"/>
+                <field name="name"/>
+                <field name="sex"/>
+                <field name="birth"/>
+            </list>
+        </field>
+    </record>
+
+     <record id="view_peasants_model_search" model="ir.ui.view">
+        <field name="name">peasants.search</field>
+        <field name="model">peasants.model</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="peasants_id"/>
+                <field name="name"/>
+                <field name="sex"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_peasants_model_act_window" model="ir.actions.act_window">
+        <field name="name">Peasants Details</field>
+        <field name="res_model">peasants.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

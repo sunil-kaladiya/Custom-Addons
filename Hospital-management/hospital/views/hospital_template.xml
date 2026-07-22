@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="hospital_custom" name="hospital_custom" website_id="website.default_website">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <section class="oe_structure">
+                    <div class="container mt-5 mb-5 text-center">
+                        <h1 class="display-4 fw-bold">Welcome to Our Hospital</h1>
+                        <p class="lead">
+                            Providing high-quality medical care with compassion and expertise.
+                        </p>
+                        <a class="btn btn-primary btn-lg mt-3" href="/appointment">
+                            Book an Appointment
+                        </a>
+                    </div>
+                </section>
+
+
+                <section class="oe_structure bg-light py-5">
+                    <div class="container">
+                        <h2 class="text-center mb-5">Our Medical Services</h2>
+                        <div class="row text-center">
+
+                            <div class="col-md-4 mb-4">
+                                <div class="p-4 border rounded shadow-sm">
+                                    <h4>Emergency Care</h4>
+                                    <p>24/7 emergency services with professional doctors.</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+                                <div class="p-4 border rounded shadow-sm">
+                                    <h4>Cardiology</h4>
+                                    <p>Advanced heart care from top cardiologists.</p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+                                <div class="p-4 border rounded shadow-sm">
+                                    <h4>Pediatrics</h4>
+                                    <p>Specialized care for infants, children, and adolescents.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+
+                <section class="oe_structure py-5">
+                    <div class="container">
+                        <div class="row align-items-center">
+
+                            <div class="col-md-6">
+
+                            </div>
+
+                            <div class="col-md-6">
+                                <h2>About Our Hospital</h2>
+                                <p>
+                                    We are committed to ensuring world-class healthcare using latest
+                                    technologies and compassionate doctors.
+                                </p>
+                                <p>
+                                    Our hospital provides high-quality medical care for a wide range
+                                    of health conditions.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+
+                <section class="oe_structure bg-primary text-white py-5 text-center">
+                    <h3>Need Medical Assistance?</h3>
+                    <a href="/contactus" class="btn btn-light mt-3">Contact Us</a>
+                </section>
+
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+
+<odoo>
+    <record id="view_report_model_form" model="ir.ui.view">
+        <field name="name">report.form</field>
+        <field name="model">report.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="peasants_id"/>
+                        <field name="blood"/>
+                    </group>
+                      <notebook>
+                        <page name="peasants" string="Peasants">
+                            <field name="peasant_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_report_model_list" model="ir.ui.view">
+        <field name="name">report.list</field>
+        <field name="model">report.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="peasants_id"/>
+                <field name="blood"/>
+            </list>
+        </field>
+    </record>
+
+     <record id="view_report_model_search" model="ir.ui.view">
+        <field name="name">report.search</field>
+        <field name="model">report.model</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="peasants_id"/>
+                <field name="blood"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_report_model_act_window" model="ir.actions.act_window">
+        <field name="name">Report</field>
+        <field name="res_model">report.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

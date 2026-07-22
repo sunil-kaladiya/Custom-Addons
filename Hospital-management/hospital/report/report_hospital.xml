@@ -1,0 +1,12 @@
+<odoo>
+  <data>
+    <record id="action_hospital_report_invoice" model="ir.actions.report">
+      <field name="name">Report PDF</field>
+      <field name="model">peasants.model</field>
+      <field name="report_type">qweb-pdf</field>
+      <field name="report_name">hospital.report_invoice_hospital</field>
+      <field name="report_file">hospital.report_invoice_hospital</field>
+      <field name="print_report_name">'Invoice - %s' % (object.name,)</field>
+    </record>
+  </data>
+</odoo>

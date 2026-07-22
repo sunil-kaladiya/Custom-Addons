@@ -1,0 +1,33 @@
+<odoo>
+
+  <template id="invoice_report_hospital_document" t-name="hospital.invoice_report_hospital_document">
+    <t t-call="web.external_layout">
+      <div class="page" style="page-break-before:always; align-items: center;">
+             <div>
+
+              </div>
+        <table class="table table-sm" style="border:solid black;  width: 75%;" >
+          <thead>
+
+          </thead>
+          <tbody>
+
+             <t t-foreach="docs.peasant_ids" t-as="sl">
+                 <tr><th>Peasants Name</th><th>Gender</th><th>Brith</th><th>Peasants id</th>
+                     <th>Blood Group</th><th>Peasants Report</th></tr>
+                  <tr>
+                      <td><span t-field="sl.report"/></td>
+                      <td><span t-field="sl.sex"/></td>
+                      <td><span t-field="sl.birth"/></td>
+                      <td><span t-esc="docs.peasants_id"/></td>
+                      <td><span t-esc="docs.blood"/></td>
+                      <td><span t-esc="docs.name"/></td>
+                  </tr>
+             </t>
+          </tbody>
+        </table>
+      </div>
+    </t>
+  </template>
+</odoo>
+

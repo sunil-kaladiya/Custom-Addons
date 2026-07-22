@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+<!--         <record id="group_hospital_doctor" model="res.groups">-->
+<!--            <field name="name">Doctor</field>-->
+<!--            <field name="category_id" ref="module_category_hospital"/>-->
+<!--        </record>-->
+
+    </data>
+</odoo>

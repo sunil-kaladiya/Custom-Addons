@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_invoice_hospital">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+
+                    <div class="page">
+                        <h2>Peasants Details</h2>
+                        <table class="table table-bordered">
+                            <tr>
+                              <th>Name</th>
+                                <td><span t-field="doc.name"/></td>
+                            </tr>
+                            <tr>
+                            <th>Last Name</th>
+                                <td><span t-field="doc.family"/></td>
+                            </tr>
+                            <tr>
+                                <th>Gender</th>
+                                <td><span t-field="doc.sex"/></td>
+                            </tr>
+                            <tr>
+                                <th>Birth</th>
+                                <td><span t-field="doc.birth"/></td>
+                            </tr>
+                            <tr>
+                                <th>Admit Date</th>
+                                <td><span t-field="doc.j_date"/></td>
+                            </tr>
+                            <tr>
+                                <th>Doctor</th>
+                                <td><span t-field="doc.doc"/></td>
+                            </tr>
+                        </table>
+
+                        <h3>Labo Report</h3>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr><th>Insurance Company</th><th>Blood Group</th><th>Pluse Rate</th><th>Oxygen Rate</th>
+                                    <th>Blood Pre</th><th>Weight(KG)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.lebo_ids" t-as="peasant">
+                                    <td><span t-field="peasant.insurance"/></td>
+                                    <td><span t-field="peasant.blood"/> </td>
+                                    <td><span t-field="peasant.pluse"/></td>
+                                    <td><span t-field="peasant.Oxygen"/></td>
+                                    <td><span t-field="peasant.B_pressure"/></td>
+                                    <td><span t-field="peasant.weight"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

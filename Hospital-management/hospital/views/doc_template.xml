@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--Doctors list-->
+    <template id="doctor_list_page" name="doctors_List" website_id="website.default_website">
+        <t t-call="website.layout">
+               <div id="wrap" class="oe_structure oe_empty">
+
+                <h2 class="text-center mb-4">Our Doctors</h2>
+
+                <div class="row">
+                   <t t-foreach="doctors" t-as="doc">
+                        <div class="col-md-4 mb-4">
+                            <div class="p-4 border rounded shadow-sm text-center">
+
+                                <h4><t t-esc="doc.name"/></h4>
+                                <p class="text-muted">
+                                    <t t-esc="doc.specialties"/>
+                                </p>
+
+                                <a t-attf-href="/doctors/{{ doc.id }}">
+                                  Book an Appointment
+                                </a>
+                            </div>
+                        </div>
+                   </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!--peasants-List-->
+    <odoo>
+    <template id="patient_detail_page" name="patient_detail_page" website_id="website.default_website">
+        <t t-call="website.layout">
+             <div id="wrap" class="oe_structure oe_empty">
+                <h2 class="text-center mb-4">Our Patient</h2>
+
+               <div class="row justify-content-center">
+                <div class="col-md-4 mb-4">
+                    <div class="p-4 border rounded shadow-sm text-center">
+                            <p><strong>Gender:</strong> <t t-esc="patient.sex"/></p>
+                            <p><strong>Report:</strong> <t t-esc="patient.report"/></p>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </t>
+    </template>
+</odoo>
+</odoo>

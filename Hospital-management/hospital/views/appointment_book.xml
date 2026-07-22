@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="appointment_book_page" name="appointment_book" website_id="website.default_website">
+        <t t-call="website.layout">
+               <div id="wrap" class="oe_structure oe_empty">
+
+                <h2 class="text-center mb-4">Our Appointment Look List</h2>
+
+                <div class="row">
+                   <t t-foreach="doctors" t-as="doc">
+                        <div class="col-md-4 mb-4">
+                                <a t-attf-href="/appointment/{{ doc.id }}" class="btn btn-primary">
+                                  Book an Appointment
+                                </a>
+                        </div>
+                   </t>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
