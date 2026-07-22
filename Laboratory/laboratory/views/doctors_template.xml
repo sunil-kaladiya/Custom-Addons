@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <template id="doctors_template_custom" name="doctors_template_custom" website_id="website.default_website">
+        <t t-call="website.layout">
+            <section class="test_container">
+                <div class="container mt-4">
+                    <h2>Our Doctors</h2>
+                    <div class="row">
+                        <t t-foreach="doctors" t-as="doc">
+                            <div class="col-4 mt-3">
+                                <div class="card p-3">
+                                    <h3><t t-esc="doc.name"/></h3>
+                                    <p><t t-esc="doc.speciality"/></p>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+</odoo>

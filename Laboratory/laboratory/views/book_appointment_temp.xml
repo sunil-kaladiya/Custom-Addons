@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+ <template id="book_appointment_temp" name="Appointment List">
+        <t t-call="website.layout">
+             <section class="test_container">
+                    <div class="container">
+                        <div class="container mt-4">
+
+                            <h2>Appointments</h2>
+                            <div class="">
+                              <t t-if="env.user.has_group('laboratory.group_laboratory_doctor') or env.user.has_group('laboratory.group_laboratory_nurse')">
+                                 <a t-attf-href="/appointments?mode=create" class="btn btn-primary float-end">
+                                      Book an Appointment
+                                 </a>
+                              </t>
+
+
+                            </div>
+
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Peasants</th>
+                                        <th>Family</th>
+                                        <th>Age</th>
+                                        <th>Doctor</th>
+                                        <th>Date</th>
+                                        <t t-if="env.user.has_group('laboratory.group_laboratory_doctor') or env.user.has_group('laboratory.group_laboratory_nurse')">
+                                            <th>Update</th>
+                                        </t>
+                                        <t t-if="env.user.has_group('laboratory.group_laboratory_doctor')">
+                                            <th>Delete</th>
+                                        </t>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="appointments" t-as="appt">
+                                        <tr t-att-data-id="appt.id" t-att-class="'even-row' if appt_index % 2 == 0 else 'odd-row'">
+                                            <td><t t-esc="appt_index + 1"/> </td>
+                                            <td><t t-esc="appt.name"/></td>
+                                            <td><t t-esc="appt.family"/></td>
+                                            <td><t t-esc="appt.age"/></td>
+                                            <td><t t-esc="appt.doctor_id.name"/></td>
+                                            <td><t t-esc="appt.date"/></td>
+                                             <t t-if="env.user.has_group('laboratory.group_laboratory_doctor') or env.user.has_group('laboratory.group_laboratory_nurse')">
+                                                  <td><button class="btn btn-secondary btn-sub">Update Patient</button></td>
+                                             </t>
+                                            <t t-if="env.user.has_group('laboratory.group_laboratory_doctor')">
+                                                <td><a t-attf-href="/appointments/delete?id=#{appt.id}" class="btn btn-danger">
+                                                          Delete Patient
+                                                     </a>
+                                                </td>
+                                             </t>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+             </section>
+        </t>
+    </template>
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--<t t-foreach="records" t-as="rec">-->
+<!--    <div>-->
+<!--        <a t-attf-href="/appointment/delete?id=#{rec.id}">-->
+<!--            <button type="button">Delete</button>-->
+<!--        </a>-->
+<!--    </div>-->
+<!--</t>-->

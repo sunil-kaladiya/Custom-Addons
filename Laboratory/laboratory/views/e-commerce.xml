@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+<!--    <template id="remove_address" inherit_id="website_sale.address_kanban">-->
+<!--        <xpath expr="//t[@t-set='new_address_href']" position="after">-->
+<!--            <div>-->
+<!--                <a href="#" class="js_remove_address btn btn-link p-0 mt-auto"-->
+<!--                   role="button" >-->
+<!--                    <i class="fa fa-trash me-1"/>Remove-->
+<!--                </a>-->
+
+<!--            </div>-->
+
+<!--        </xpath>-->
+
+<!--    </template>-->
+
+<!--    <template id="form_address" inherit_id="website_sale.address">-->
+<!--        <xpath expr="//div[@id='div_phone']" position="after">-->
+<!--           <div class="w-100">-->
+
+<!--            </div>-->
+
+<!--        </xpath>-->
+
+<!--    </template>-->
+
+<!--    <template id="total_margin" inherit_id="website_sale.total">-->
+<!--        <xpath expr="//tr[@id='order_total_taxes']" position="after">-->
+<!--               <tr id="margin_total" class="border-top">-->
+<!--                    <td colspan="2" class="border-0 ps-0 pt-3"><strong>Margin</strong></td>-->
+<!--                    <td class="text-end border-0 px-0 pt-3">-->
+<!--                        <strong t-field="website_sale_order.amount_total"-->
+<!--                                class="monetary_field text-end p-0"-->
+<!--                                t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>-->
+<!--                    </td>-->
+<!--                </tr>-->
+<!--        </xpath>-->
+<!--    </template>-->
+</odoo>

@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_hospital_doctors_user,access_hospital_doctors_user,model_hospital_doctors,base.group_user,1,1,1,1
+
+access_laboratory_peasant,laboratory peasant,model_hospital_appointment,group_laboratory_peasant,1,0,0,0
+access_laboratory_nurse,laboratory nurse,model_hospital_appointment,group_laboratory_nurse,1,1,0,0
+access_laboratory_doctor,laboratory doctor,model_hospital_appointment,group_laboratory_doctor,1,1,1,1
+

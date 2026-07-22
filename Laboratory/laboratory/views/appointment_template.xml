@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <template id="appointment_template_custom" name="appointment_template_custom" website_id="website.default_website">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <section class="appointment_container">
+                    <div class="container">
+                        <h2 class="text-center mb-4">Book an Appointment</h2>
+                        <div class="row justify-content-center">
+                            <div class="col-md-6">
+
+                                <form class="p-4 border rounded shadow-sm">
+
+                                  <div class="mb-3">
+                                      <input type="hidden" id="appointment_id" t-att-value="appointment.id if appointment else ''"/>
+                                  </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Patient Name</label>
+                                        <input type="text" id="name"  class="form-control" t-att-value="appointment.name if appointment else ''" required="1"/>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Family Name</label>
+                                        <input type="text" id="family" class="form-control" t-att-value="appointment.family if appointment else ''" required="1"/>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>Age:</label>
+                                        <input type="number" id="age" class="form-control" t-att-value="appointment.age if appointment else ''" required="1"/>
+                                    </div>
+
+
+                                    <div class="mb-3">
+                                        <select class="form-select" id="doctor_id" required="1">
+                                            <label class="form-label">Doctor Name</label>
+                                            <option value="">-- Select Doctor --</option>
+                                            <t t-foreach="doctors" t-as="doc">
+                                                <option t-att-value="doc.id"
+                                                        t-att-selected="appointment and appointment.doctor_id.id == doc.id and 'selected' or None">
+                                                    <t t-esc="doc.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Appointment Date</label>
+                                        <input type="date" id="date" class="form-control" t-att-value="appointment.date if appointment else ''" required="1"/>
+                                    </div>
+
+                                   <div class="row">
+                                    <t t-set="mode" t-value="request.params.get('mode')"/>
+                                    <t t-if="mode == 'create'">
+                                    <button id="btn_create" class="btn btn-primary col m-1 btn-submit w-100" >Create Appointment</button>
+                                    </t>
+                                    <t t-if="mode == 'update'" >
+                                       <button id="btn_update" class="btn btn-primary col m-1 btn-update w-100">Update Appointment</button>
+                                    </t>
+                                   </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

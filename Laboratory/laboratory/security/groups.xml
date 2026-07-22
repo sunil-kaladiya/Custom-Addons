@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <data>
+        <record id="group_laboratory_category" model="ir.module.category">
+            <field name="name">Laboratory Management</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="group_laboratory_peasant" model="res.groups">
+            <field name="name">Peasants</field>
+            <field name="category_id" ref="group_laboratory_category"/>
+            <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="group_laboratory_nurse" model="res.groups">
+            <field name="name">Nurse</field>
+            <field name="category_id" ref="group_laboratory_category"/>
+            <field name="implied_ids" eval="[(4, ref('group_laboratory_peasant'))]"/>
+        </record>
+
+        <record id="group_laboratory_doctor" model="res.groups">
+            <field name="name">Doctor</field>
+            <field name="category_id" ref="group_laboratory_category"/>
+            <field name="implied_ids" eval="[(4, ref('group_laboratory_nurse'))]"/>
+        </record>
+    </data>
+</odoo>
